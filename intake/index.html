@@ -148,6 +148,20 @@ label.field:has(+ [data-key="devices.antivirus_product"]),label.field:has(+ [dat
 .helplabel{margin-left:8px;font-size:14px;color:#1d4e89;font-weight:600;vertical-align:middle}
 .helppanel{margin-top:8px;padding:12px 14px;background:#eef5ff;border:1px solid #bcd4f5;border-radius:10px;font-size:16px;line-height:1.5;color:#14324f}
 .helppanel[hidden]{display:none}
+
+  /* Client feedback — dots rating + comment, final screen (Douglas's order, 2026-12-12) */
+  #fbCard{border:1.5px solid #2e7d32;margin:18px 0 4px}
+  #fbCard .fbTitle{font-weight:700;font-size:16px;color:var(--navy);margin:0 0 2px}
+  #fbCard .fbSub{color:var(--slate);font-size:13.5px;margin:0 0 10px}
+  .fbDots{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+  .fbEnd{font-weight:700;color:var(--slate);font-size:14px;padding:0 5px}
+  .fbDot{width:44px;height:44px;min-width:44px;padding:0;border:none;background:transparent;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;transition:transform .12s ease,box-shadow .12s ease}
+  .fbDot .dot{display:block;width:16px;height:16px;border-radius:50%;border:2px solid #2e7d32;background:transparent;transition:background .12s ease}
+  .fbDot:hover{box-shadow:0 2px 6px rgba(10,20,30,.18)}
+  .fbDot:active{transform:translateY(1px)}
+  .fbDot.sel .dot{background:#2e7d32}
+  .fbDot:focus-visible{outline:3px solid #f2b705;outline-offset:1px}
+  #fbCard .fbGuard{color:var(--slate);font-size:13px;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -339,6 +353,22 @@ function listRowHTML(q, idx){
 }
 
 const HELP = {"2": "This is your main office address. The place where your firm is based. Just write the street, city, state, and ZIP code.", "3": "Tell us where work happens. Do you work in an office? At home? Somewhere else? Check every place that is true.", "4": "How many years have you done taxes? If this is your third tax season, write 3.", "5": "Count all the people whose private information you still have. That means today's clients AND old clients whose files you still keep. A close guess is okay. Example: about 800.", "6": "List the states where your clients live. Just state names. Example: Tennessee, Georgia, Florida.", "7": "Write the name and job of every person who works for you. Owners, helpers, part-time and seasonal workers too. Example: 'Maria \u2014 preparer.' Do not write Social Security numbers.", "8": "The Qualified Individual is the safety boss for client information. This person makes sure private information is kept safe. We suggest the owner. Write their name and job title.", "9": "If the main safety boss is sick or away, who steps in? Write that person's name. Also tell us how many days away is too long before they step in.", "10": "Does anyone who does NOT work for you have a key or a door code? Like family, a landlord, or a cleaning person? Tell us who, and why.", "11": "When a worker leaves, how do you lock them out? Do you change passwords and take keys back the same day? Tell us what you do, and how fast.", "12": "List every computer, laptop, tablet, and phone used for work. For each one, say what it is, who uses it, and where it stays. Example: 'Laptop, Maria, office desk.'", "13": "Do you or your staff use a personal phone or home computer for work? Like checking work email on your own phone? Tell us yes or no, and which ones.", "14": "Encryption scrambles the information on a computer, so strangers cannot read it if the computer is lost or stolen. Windows calls it BitLocker. Apple calls it FileVault. Is it turned on for all the computers and devices that hold client information? If you do not know, say 'Don't know' \u2014 that is okay.", "15": "Anti-virus is a program that stops bad software from hurting your computers. Tell us if every device has it, what it is called, and if it updates by itself.", "16": "When a computer updates itself, it fixes safety holes on its own. Is that turned on? Yes, no, or don't know.", "17": "When you get rid of an old computer or phone, what do you do with it first? 'Wiped' means all the information is erased, so no one can get it back.", "18": "What program do you use to do taxes? Write its name. Tell us if it lives on your computer, or on the internet. On the internet is called 'cloud.'", "19": "A portal is a safe website where clients send you papers, and you send papers back. If you use one, write its name. If you do not, choose none.", "20": "Who runs your work email? Examples: Google, Microsoft, or someone else. Write the name.", "21": "Cloud storage means files are saved on the internet, not just on your computer. Examples: Google Drive, Dropbox, OneDrive. If you use one, write its name.", "22": "This is a service that lets clients sign papers on a computer or phone. Examples: DocuSign, Adobe Sign. If you use one, write its name.", "23": "A password manager is a safe app that remembers all your passwords for you. If you use one, write its name. If people share a password, tell us how \u2014 like a shared note, or the same login for everyone. Be honest. We just need the truth to write your plan.", "24": "Do you use a program for money, bills, or paying workers that can see client information? Examples: QuickBooks, Gusto. Write its name, or none.", "25": "Did you, or someone you hired, make a special program just for your firm that handles client information? Most firms say no.", "26": "Multi-factor means you need TWO things to sign in, not just a password. Like a password PLUS a code sent to your phone. For each thing on the list, tell us if that second step is on, off, or you don't know.", "27": "How do clients give you their papers today? By the portal, by email, they drop off paper, or they text you photos? Check all that happen. Be honest.", "28": "How do you give finished tax returns and private papers back to clients? By portal, email, paper pickup, or something else?", "29": "Your router is the box that gives you internet and Wi-Fi. Tell us: who set it up? Did you change its main password from the one it came with? Is Wi-Fi locked with a password (called WPA2 or WPA3)? And is there a separate guest Wi-Fi for visitors?", "30": "Remote means working on office computers from somewhere else, like home. Does anyone do that? How \u2014 a VPN, remote desktop, or only cloud programs?", "31": "A VPN is a private tunnel that keeps you safe on public Wi-Fi, like at a coffee shop. Do you use one there? Yes, no, or don't know.", "32": "Where do paper client files come in, get worked on, and get kept? Are the cabinets or rooms locked? Tell us in simple words.", "33": "When you throw away paper with private information, how do you destroy it? A shredder that cuts it up, or a company that shreds for you? Tell us which.", "34": "Do paper files ever go out of the office \u2014 like home with a worker? If yes, what are the rules?", "35": "A backup is a second copy of your files, in case the first copy is lost. What is backed up? Where does the copy go? How often? And is that copy locked with encryption?", "36": "Have you ever tried to get files back from your backup, to see if it works? When was it, and did it work?", "37": "A vendor is an outside company you use. List every one that can see or keep your client information \u2014 like your tax program, email, and cloud storage. For each one, say what they do and what information they can see.", "38": "This one is answered in the list above. Each vendor row asks if you have a written deal with them, and if it says they will keep your data safe. You do not need to type anything here.", "39": "A WISP is a written safety plan \u2014 like the one we are making for you. Do you already have one? It is okay to say none.", "40": "Have your workers had training on keeping client information safe? When was it? And do you have a list of who was there?", "41": "Has anything bad ever happened to client information? Like a lost laptop, a hacked email, or papers sent to the wrong person? Tell us just the facts. Do NOT write any client names.", "42": "Cyber insurance helps pay if there is a hack or a data problem. E&O is a similar kind, for mistakes. Do you have either one? Say yes or no \u2014 if yes, write the company name.", "43": "If there is fraud or a money problem, who at your bank would you call? Say yes or no \u2014 if yes, write the bank name and the branch phone number.", "44": "Do you have a lawyer your firm uses? Say yes or no \u2014 if yes, write their name or firm name. This goes on your emergency contact card.", "45": "How long do you keep client files? After a client leaves, and after a tax return is filed \u2014 how many years?", "46": "Is that 'how long we keep files' rule written down somewhere? Or is it just what you have always done, from habit?", "47": "Who says, 'It is time to destroy these old files'? And how do you destroy them \u2014 shred, erase, or a service?", "48": "Do you send tax returns to the IRS over the internet? That is called e-file. Just say yes or no. Do NOT send us your EFIN number \u2014 we never ask for it.", "49": "If your computers stopped working in the busy tax season, what would you do? How would you keep working?", "50": "Every firm is different. Is there anything special about how you work that a one-size-fits-all plan would get wrong? Tell us here."};
+
+function fbHTML(){
+  let dots = "";
+  for(let i = 1; i <= 10; i++){
+    dots += '<button type="button" class="fbDot" data-fbval="' + i + '" aria-label="Rate ' + i + ' out of 10" aria-pressed="false"><span class="dot"></span></button>';
+  }
+  return '<div class="card" id="fbCard">' +
+    '<p class="fbTitle">How was your experience?</p>' +
+    '<p class="fbSub">Tap a dot \u2014 1 is rough, 10 is excellent. This is optional and never affects your plan; it just tells us how we are doing.</p>' +
+    '<div class="fbDots" role="group" aria-label="Rate your experience, 1 to 10"><span class="fbEnd">1</span>' + dots + '<span class="fbEnd">10</span></div>' +
+    '<label class="field"><span>How can we make it better?</span>' +
+    '<textarea id="fbComment" rows="3" placeholder="A brief comment \u2014 how we did, or what you would like to see done differently"></textarea></label>' +
+    '<p class="fbGuard">Please don\'t put any taxpayer or client information in this box \u2014 no names, Social Security numbers, or account details. Just how we did, in your own words.</p>' +
+    '<input type="hidden" id="fbRating" value="">' +
+    '</div>';
+}
 function renderForm(){
   const form = document.getElementById("intake");
   const bySection = {};
@@ -366,7 +396,7 @@ function renderForm(){
       h += "</div>";
     }
   }
-  form.innerHTML = h;
+  form.innerHTML = h + fbHTML();
   form.addEventListener("click", function(e){
     const hb = e.target.closest("[data-help]");
     if(hb){ const panel = document.getElementById("help-" + hb.getAttribute("data-help")); if(panel){ const open = panel.hasAttribute("hidden"); if(open){ panel.removeAttribute("hidden"); hb.setAttribute("aria-expanded","true"); } else { panel.setAttribute("hidden",""); hb.setAttribute("aria-expanded","false"); } } return; }
@@ -459,6 +489,14 @@ function collectAnswers(){
       }
     }
   }
+  const fbRatingEl = document.getElementById("fbRating");
+  const fbRating = fbRatingEl ? parseInt(fbRatingEl.value, 10) : NaN;
+  const fbCommentEl = document.getElementById("fbComment");
+  const fbComment = fbCommentEl ? fbCommentEl.value.trim() : "";
+  const fb = {};
+  if(!isNaN(fbRating) && fbRating >= 1 && fbRating <= 10) fb.rating = fbRating;
+  if(fbComment) fb.comment = fbComment;
+  if(Object.keys(fb).length) answers._feedback = fb;
   return answers;
 }
 
@@ -559,6 +597,7 @@ function loadAutosave(){
     const data = JSON.parse(raw);
     if(data && data.answers && Object.keys(data.answers).length){
       restoreAnswers(data.answers);
+      restoreFeedback(data.answers);
       document.getElementById("restored").style.display = "block";
     }
   }catch(e){ /* ignore a corrupted save */ }
@@ -573,6 +612,7 @@ function resetFormFields(){
     if(el.type === "checkbox" || el.type === "radio") el.checked = false; else el.value = "";
   });
   form.querySelectorAll("[data-otherwrap]").forEach(function(w){ w.style.display = "none"; });
+  paintFbDots();
   const errBox = document.getElementById("errors"); if(errBox){ errBox.style.display = "none"; errBox.innerHTML = ""; }
   const conf = document.getElementById("confirmation"); if(conf){ conf.style.display = "none"; conf.innerHTML = ""; }
   if(window.__sfShow) window.__sfShow(0);
@@ -675,6 +715,34 @@ document.getElementById("submitBtn").addEventListener("click", function(){
 });
 document.getElementById("clearTop").addEventListener("click", function(){ if(confirm("Start over? This clears the answers saved in this browser and resets the form to the first question.")) clearSaved(); });
 
+
+/* ---------- client feedback: dots + comment (final screen, optional) ---------- */
+function paintFbDots(){
+  const cur = document.getElementById("fbRating");
+  const v = cur ? parseInt(cur.value, 10) : NaN;
+  document.querySelectorAll(".fbDot").forEach(function(b){
+    const on = +b.getAttribute("data-fbval") === v;
+    b.classList.toggle("sel", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function restoreFeedback(answers){
+  const fb = (answers && answers._feedback) || {};
+  const r = document.getElementById("fbRating"); if(r) r.value = fb.rating ? String(fb.rating) : "";
+  const c = document.getElementById("fbComment"); if(c) c.value = fb.comment || "";
+  paintFbDots();
+}
+document.getElementById("intake").addEventListener("click", function(e){
+  const b = e.target.closest(".fbDot");
+  if(!b) return;
+  const cur = document.getElementById("fbRating");
+  if(!cur) return;
+  const v = b.getAttribute("data-fbval");
+  cur.value = (cur.value === v) ? "" : v;
+  paintFbDots();
+  autosave();
+});
+
 renderForm();
 loadContact();
 loadAutosave();
@@ -698,8 +766,9 @@ document.getElementById("intake").addEventListener("change", syncAllOtherWraps);
   var submitCard = document.getElementById('submitCard');
   var submitBar = document.querySelector('.submitbar');
   var faqSec = document.querySelector('section.faq');
-  function hideFinal(){ submitCard.style.display = 'none'; if(submitBar) submitBar.style.display = 'none'; if(faqSec) faqSec.style.display = 'none'; }
-  function showFinal(){ submitCard.style.display = ''; if(submitBar) submitBar.style.display = ''; if(faqSec) faqSec.style.display = ''; }
+  var fbCard = document.getElementById('fbCard');
+  function hideFinal(){ submitCard.style.display = 'none'; if(submitBar) submitBar.style.display = 'none'; if(faqSec) faqSec.style.display = 'none'; if(fbCard) fbCard.style.display = 'none'; }
+  function showFinal(){ submitCard.style.display = ''; if(submitBar) submitBar.style.display = ''; if(faqSec) faqSec.style.display = ''; if(fbCard) fbCard.style.display = ''; }
   var head = document.createElement('div'); head.id = 'sfHead';
   head.innerHTML = '<div id="sfLabel"></div><div id="sfSection"></div><div id="sfBarWrap"><div id="sfBar"></div></div>';
   form.parentNode.insertBefore(head, form);

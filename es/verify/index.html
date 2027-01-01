@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Verifique un plan de VeriWISP — VeriWISP</title>
+<meta name="description" content="Confirme que un Written Information Security Plan que lleva una referencia de VeriWISP (WT-####) es auténtico y está vigente. Para bancos, aseguradoras, prestamistas y revisores." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#3d4148;
+  --bg-2:#33373e;
+  --sky:#a9cdf2;
+  --on-bg:#ffffff;
+  --on-bg-2:rgba(255,255,255,.86);
+  --on-bg-muted:rgba(255,255,255,.66);
+  --surface:#ffffff;
+  --card:#ffffff;
+  --card-2:#eef4fb;
+  --blue:#1565c0;
+  --blue-2:#0f56a8;
+  --blue-dim:rgba(21,101,192,.45);
+  --line:rgba(21,101,192,.30);
+  --line-soft:#d9e6f2;
+  --text:#1c2b3a;
+  --text-2:#40556b;
+  --muted:#63798e;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.topbar-in{height:auto;display:flex;align-items:center;gap:12px;padding:10px 0}
+.brandmark{height:46px;width:auto;display:block}
+.brandhome{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;cursor:pointer}
+.brandhome:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.brandtext{line-height:1}
+.brandname{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;font-weight:700;color:#14232f}
+.brandsub{display:block;font-size:.62rem;letter-spacing:.22em;color:#2e5d43;font-weight:700;margin-top:3px}
+.brandright{margin-left:auto;font-size:.8rem;color:#5a6a76;white-space:nowrap}
+@media (max-width:640px){.brandright{display:none}.brandmark{height:38px}.brandname{font-size:1.45rem}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;transition:.18s ease;white-space:nowrap}
+.btn-gold{background:linear-gradient(180deg,#2f83dd,#1565c0);color:#ffffff;padding:13px 24px;font-size:.95rem;box-shadow:0 8px 24px rgba(21,101,192,.22);border:1px solid rgba(255,255,255,.25)}
+.btn-gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-gold:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(21,101,192,.25)}
+.btn-gold:focus-visible{outline:3px solid #e8c268;outline-offset:2px}
+.btn-gold:disabled{opacity:.65;cursor:wait;transform:none}
+
+/* hero */
+.hero{padding:64px 0 52px;background:radial-gradient(900px 420px at 50% -80px, rgba(255,255,255,.14), transparent 65%), linear-gradient(180deg,var(--bg-2),var(--bg));border-bottom:1px solid var(--line-soft);text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.12);color:#ffffff;padding:7px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sky);display:inline-block}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.01em;margin:22px auto 16px;max-width:820px;color:var(--on-bg)}
+.hero p.lead{max-width:760px;margin:0 auto;color:var(--on-bg-2);font-size:1.05rem;line-height:1.75}
+
+/* sections */
+section{padding:64px 0}
+section.alt{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#ffffff;font-weight:800;margin:0 0 12px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.1;margin:0 0 14px;color:var(--on-bg)}
+.sub{color:var(--on-bg-2);max-width:760px;font-size:1.02rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:34px}
+.info-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:0 14px 36px rgba(10,35,70,.22)}
+.info-card h3{margin:0 0 10px;font-size:1.02rem;line-height:1.35}
+.info-card p{margin:0;color:var(--text-2);font-size:.96rem;line-height:1.7}
+.num{font-family:"Cormorant Garamond",Georgia,serif;color:var(--text);font-size:1.1rem;font-weight:700;letter-spacing:.06em;display:block;margin-bottom:10px}
+
+/* verify panel */
+.verify-wrap{max-width:720px;margin:-8px auto 0}
+.panel{background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:30px;box-shadow:0 18px 44px rgba(10,35,70,.25)}
+.panel h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.9rem;font-weight:600;margin:0 0 6px;line-height:1.1}
+.panel .panel-sub{color:var(--muted);font-size:.94rem;margin:0 0 20px}
+.field{margin:0 0 18px}
+.field label{display:block;font-weight:800;font-size:.92rem;color:var(--text);margin:0 0 7px}
+.field .hint{font-weight:500;color:var(--muted);font-size:.85rem;margin:5px 0 0}
+.field input{width:100%;font:inherit;font-size:1rem;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:48px}
+.field input:focus{outline:3px solid rgba(232,194,104,.85);outline-offset:1px;border-color:var(--blue)}
+.verify-btn{width:100%;font:inherit;cursor:pointer;font-size:1.02rem;padding:15px 24px}
+.result{display:none;margin-top:22px;border-radius:14px;padding:20px 22px;font-size:.97rem;line-height:1.65}
+.result.show{display:block}
+.result.ok{background:linear-gradient(180deg,#eef5fd,#ffffff);border:1px solid var(--line);color:var(--text-2)}
+.result.info{background:var(--card-2);border:1px solid var(--line-soft);color:var(--text-2)}
+.result.bad{background:#fdf1f1;border:1px solid #e3b7b7;color:#5f2a2a}
+.result h4{margin:0 0 8px;font-size:1.05rem;color:var(--text)}
+.result.bad h4{color:#5f2a2a}
+.result dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}
+.result dt{font-weight:800;color:var(--text)}
+.result dd{margin:0}
+.result p{margin:8px 0 0}
+.result p:first-of-type{margin-top:0}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 44px;background:#234e73}
+.footer-in{display:grid;gap:14px}
+.footer-brand{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#ffffff}
+.footer-brand span{color:#ffffff}
+.disclaimer{color:var(--on-bg-muted);font-size:.88rem;line-height:1.7;max-width:900px}
+footer a{color:#ffffff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55)}
+footer a:hover{border-color:#ffffff}
+
+@media (max-width:900px){
+  .grid-3{grid-template-columns:1fr}
+  .hero{padding:48px 0 40px}
+  section{padding:48px 0}
+  .topbar-in{flex-wrap:wrap}
+  .result dl{grid-template-columns:1fr}
+  .result dt{margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brandhome" href="/es/" aria-label="VeriWISP — volver a la página principal"><img class="brandmark" src="../logo-mark.png" alt="Logotipo de VeriWISP">
+    <span class="brandtext"><span class="brandname"><span style="color:#1E5B3F">Veri</span><span style="color:#000000">WISP</span><sup style="font-size:.42em;vertical-align:super">™</sup></span><span class="brandsub">VERIFIED SECURITY PLANNING</span></span></a>
+    <div class="brandright">Operado por MVP Forge LLC</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i> Verificación de planes</span>
+    <h1>Verifique un plan de VeriWISP.</h1>
+    <p class="lead">Cada Written Information Security Plan que emitimos lleva una referencia de VeriWISP — <strong>WT-</strong> seguida de un número — impresa en su primera página. Ingrese esa referencia y el nombre legal de la empresa a continuación, exactamente como están impresos, y confirmaremos si el plan que tiene en sus manos es auténtico y está vigente.</p>
+  </div>
+</div>
+
+<!-- VERIFY FORM -->
+<section style="padding-top:52px">
+  <div class="wrap">
+    <div class="verify-wrap">
+      <div class="panel">
+        <h3>Compruebe un plan</h3>
+        <p class="panel-sub">Ambos datos son obligatorios y ambos deben coincidir exactamente con la primera página del plan. Es deliberado: un número de referencia por sí solo no verifica nada aquí.</p>
+        <form id="verifyForm" novalidate>
+          <div class="field">
+            <label for="refInput">Referencia de VeriWISP</label>
+            <input id="refInput" name="ref" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="WT-1001" />
+            <p class="hint">Impresa en la primera página del plan, junto al nombre de la empresa.</p>
+          </div>
+          <div class="field">
+            <label for="firmInput">Nombre legal de la empresa</label>
+            <input id="firmInput" name="firm" type="text" autocomplete="off" spellcheck="false" placeholder="Exactamente como está impreso en el plan" />
+            <p class="hint">El nombre legal completo de la empresa, tal como aparece en el plan — no un nombre comercial ni una abreviatura.</p>
+          </div>
+          <button class="btn btn-gold verify-btn" id="verifyBtn" type="submit">Verifique este plan</button>
+        </form>
+        <div class="result" id="resultBox" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="info-card">
+        <span class="num">01</span>
+        <h3>Qué muestra una comprobación exitosa</h3>
+        <p>Que el plan es auténtico, el nombre legal de la empresa, la fecha en que se emitió el plan, si la empresa lo ha firmado y adoptado, y si es el plan vigente de la empresa. Nada más — eso es todo lo que esta comprobación existe para confirmar.</p>
+      </article>
+      <article class="info-card">
+        <span class="num">02</span>
+        <h3>Qué nunca muestra</h3>
+        <p>Nada sobre los clientes, los datos, los sistemas ni las respuestas de la empresa. No conservamos nada de esa información — nuestro servicio está construido de modo que nunca la recibimos — así que no hay nada aquí que revelar, a nadie, por ningún motivo.</p>
+      </article>
+      <article class="info-card">
+        <span class="num">03</span>
+        <h3>Si un plan no se verifica</h3>
+        <p>Compruebe ambos datos contra la primera página del plan — una sola letra diferente devuelve «no se pudo verificar», por diseño. Si aun así no se verifica, escriba a <a href="mailto:veriwisp@gmail.com" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px">veriwisp@gmail.com</a> con la referencia y el nombre de la empresa y lo confirmaremos por escrito.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <div class="footer-brand">VeriWISP™ <span>· MVP Forge LLC</span></div>
+    <div style="color:var(--on-bg-2);font-size:.92rem">Contacto: <a href="mailto:veriwisp@gmail.com">veriwisp@gmail.com</a></div>
+    <p style="text-align:center;font-weight:800;color:#ffffff;font-size:1.08rem;letter-spacing:.05em;margin:22px 0 0">*** DISCLAIMER ***</p>
+    <p class="disclaimer">Este servicio ofrece ÚNICAMENTE información general y apoyo con documentación — no asesoría legal, fiscal ni de ingeniería de seguridad. Ningún documento puede garantizar el cumplimiento ni prevenir una filtración.</p>
+    <p class="disclaimer" style="font-size:.82rem;margin-top:-8px">Las citas se refieren a la <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">FTC Safeguards Rule (16 CFR Part 314)</a>, la Publicación 5708 del IRS y el Formulario W-12, tal como fueron publicados. Pida a su abogado que revise su plan terminado según sus circunstancias.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ================================================================
+  // VERIFY ENDPOINT — SET AT LAUNCH.
+  // Paste the deployed "VeriWISP Verify" Apps Script web-app URL
+  // (the /exec address) between the quotes below when the endpoint
+  // goes live. See product/authenticity-check-design.md, sections 6-7.
+  // While the placeholder below is unchanged, this page sends
+  // NOTHING anywhere: it shows the launch message instead.
+  // ================================================================
+  var VERIFY_ENDPOINT_URL = "REPLACE_AT_LAUNCH__VERIWISP_VERIFY_ENDPOINT_URL";
+
+  var form = document.getElementById('verifyForm');
+  var btn = document.getElementById('verifyBtn');
+  var box = document.getElementById('resultBox');
+  var btnText = btn.textContent;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function show(kind, html){
+    box.className = 'result show ' + kind;
+    box.innerHTML = html;
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  function launchMessage(){
+    show('info',
+      '<h4>La verificación en línea se abre cuando VeriWISP se lance</h4>' +
+      '<p>Para confirmar un plan mientras tanto, escriba a <a href="mailto:veriwisp@gmail.com" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px">veriwisp@gmail.com</a> con la referencia del plan (WT-####) y el nombre legal de la empresa, exactamente como están impresos en el plan \u2014 lo confirmamos por escrito.</p>');
+  }
+  function notVerified(){
+    // One message for every failure — unknown reference, wrong name, or a
+    // malformed entry. They are indistinguishable on purpose.
+    show('bad',
+      '<h4>No pudimos verificar un plan con esa referencia y ese nombre de empresa</h4>' +
+      '<p>Compruebe ambos datos contra la primera página del plan \u2014 deben coincidir exactamente \u2014 o escriba a <a href="mailto:veriwisp@gmail.com" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px">veriwisp@gmail.com</a> y lo confirmaremos por escrito.</p>');
+  }
+  function unavailable(){
+    show('info',
+      '<h4>La verificación no está disponible en este momento</h4>' +
+      '<p>Inténtelo de nuevo en breve \u2014 o escriba a <a href="mailto:veriwisp@gmail.com" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px">veriwisp@gmail.com</a> con la referencia del plan (WT-####) y el nombre legal de la empresa y lo confirmaremos por escrito.</p>');
+  }
+  function longDate(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if(!m) return String(iso || '');
+    var months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    return parseInt(m[3],10) + ' de ' + months[parseInt(m[2],10) - 1] + ' de ' + m[1];
+  }
+  function verified(j){
+    var rows =
+      '<dt>Empresa</dt><dd>' + esc(j.firm) + '</dd>' +
+      '<dt>Plan emitido</dt><dd>' + esc(longDate(j.issued)) + '</dd>' +
+      '<dt>Adoptado</dt><dd>' + (j.adopted
+        ? 'Sí' + (j.adopted_date ? ' \u2014 firmado el ' + esc(longDate(j.adopted_date)) : '')
+        : 'Todavía no \u2014 el plan ha sido entregado; la adopción se completa cuando la empresa firma su página de adopción') + '</dd>' +
+      '<dt>Vigente</dt><dd>' + (j.current
+        ? 'Sí \u2014 este es el plan vigente de la empresa'
+        : 'No \u2014 este plan ha sido reemplazado o retirado; pida a la empresa su plan vigente') + '</dd>';
+    show('ok',
+      '<h4>\u2713 Verificado \u2014 este es un plan auténtico de VeriWISP</h4>' +
+      '<dl>' + rows + '</dl>' +
+      '<p>Esta comprobación confirma únicamente la autenticidad del plan. No dice nada sobre el cumplimiento de la empresa, que es y sigue siendo responsabilidad de la propia empresa.</p>');
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var ref = document.getElementById('refInput').value.trim().toUpperCase();
+    var firm = document.getElementById('firmInput').value.trim();
+
+    // Pre-launch: the endpoint does not exist yet. Send nothing; say so.
+    if(!VERIFY_ENDPOINT_URL || VERIFY_ENDPOINT_URL.indexOf('REPLACE_AT_LAUNCH') === 0){
+      launchMessage();
+      return;
+    }
+    if(!/^WT-\d+$/.test(ref) || !firm){
+      notVerified();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Comprobando\u2026';
+    var body = new URLSearchParams({ action: 'verify', ref: ref, firm: firm });
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 30000);
+    fetch(VERIFY_ENDPOINT_URL, { method: 'POST', body: body, signal: ctrl.signal })
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(j){
+        clearTimeout(timer);
+        btn.disabled = false; btn.textContent = btnText;
+        if(j && j.verified === true){ verified(j); } else { notVerified(); }
+      })
+      .catch(function(){
+        clearTimeout(timer);
+        btn.disabled = false; btn.textContent = btnText;
+        unavailable();
+      });
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "688fc9006e1b46aa827c74dbcf171f05"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

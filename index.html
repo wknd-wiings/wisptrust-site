@@ -101,6 +101,7 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clam
 .sub{color:var(--on-bg-2);max-width:760px;font-size:1.02rem}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .grid-problem{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.grid-layers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:34px}
 .problem-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:0 14px 36px rgba(10,35,70,.22)}
 .problem-card h3{margin:0 0 10px;font-size:1.02rem;line-height:1.35}
 .problem-card p{margin:0;color:var(--text-2);font-size:.96rem;line-height:1.7}
@@ -174,7 +175,7 @@ footer a{color:#ffffff;text-decoration:none;border-bottom:1px solid rgba(255,255
 footer a:hover{border-color:#ffffff}
 
 @media (max-width:900px){
-  .grid-2,.grid-problem,.deliver,.pricing-grid{grid-template-columns:1fr}
+  .grid-2,.grid-problem,.grid-layers,.deliver,.pricing-grid{grid-template-columns:1fr}
   .hero-stats{grid-template-columns:repeat(3,1fr);gap:8px}
   .stat{padding:10px 12px}
   .stat b{font-size:1.15rem}
@@ -216,12 +217,9 @@ footer a:hover{border-color:#ffffff}
   </div>
 </header>
 
-<!-- OPENING NOTICE (Douglas's order, 2026-11-11 evening): the doors are reachable, so the front page says plainly that the business is not live until Nov 30. Remove when the service opens. -->
-<div class="open-note">VeriWISP is not live yet — we open Monday, November 30, 2026.</div>
-
 <!-- UPDATE BANNER: edit text here when a regulatory update goes out -->
 <div class="update-banner" id="updateBanner">
-  <p>Update notices: when the FTC or IRS changes the rules, we email every firm on file. Not on file yet? Email <a href="mailto:wisptrust@gmail.com?subject=Add%20my%20email%20for%20VeriWISP%20updates">wisptrust@gmail.com</a> to add your email.</p>
+  <p>Update notices: when the FTC or IRS changes the rules, we email every firm on file. Not on file yet? Email <a href="mailto:veriwisp@gmail.com?subject=Add%20my%20email%20for%20VeriWISP%20updates">veriwisp@gmail.com</a> to add your email.</p>
   <button class="banner-close" id="bannerClose" type="button" aria-label="Dismiss update notice">×</button>
 </div>
 
@@ -229,7 +227,7 @@ footer a:hover{border-color:#ffffff}
 <div class="hero">
   <div class="wrap">
     <h1>A Written Information Security Plan built from <em>your firm</em> — not from a template.</h1>
-    <p class="lead">Federal law requires every tax preparation firm, of every size, to maintain a written information security program (FTC Safeguards Rule, 16 CFR 314.3(a)). We build yours from a questionnaire about your actual software, devices, staff, and vendors — every answer reviewed in-house by a Client Verification Specialist — and hand you the plan plus the evidence file behind it.</p>
+    <p class="lead">Federal law requires every tax preparation firm, of every size, to maintain a written information security program (FTC Safeguards Rule, 16 CFR 314.3(a)). We build yours from a questionnaire about your actual software, devices, staff, and vendors — every answer machine-checked on arrival, anything flagged held for a personal ruling by a Client Verification Specialist, and the finished plan personally reviewed before it goes out — and hand you the plan plus the evidence file behind it.</p>
     <div class="hero-ctas">
       <a class="btn btn-gold" href="#included" style="font-size:1.05rem;padding:15px 32px">See what's included</a>
     </div>
@@ -284,7 +282,7 @@ footer a:hover{border-color:#ffffff}
   <div class="wrap">
     <p class="kicker">What you get</p>
     <h2>Two parts: the build, and keeping it true.</h2>
-    <p class="sub">The Core WISP Build creates the plan from your firm's real facts. Safeguards Year keeps it current — because the rule requires the program to stay current, and a plan written once and shelved ages out fast.</p>
+    <p class="sub">The Core WISP Build creates the plan from your firm's real facts. The optional Safeguards Year keeps you informed while it ages — a quarterly plain-English brief on the threats and rule changes around your firm, filed in your evidence binder.</p>
 
     <div class="deliver">
       <div class="panel">
@@ -294,7 +292,7 @@ footer a:hover{border-color:#ffffff}
           <li><span class="tick">✓</span><div><strong>Your WISP document</strong><p>Built from IRS Publication 5708's outline, mapped clause-by-clause to 16 CFR 314.4(a)–(j), naming your actual software, devices, and vendors.</p></div></li>
           <li><span class="tick">✓</span><div><strong>Facilitated risk assessment</strong><p>Built from your reviewed answers, with stated evaluation criteria and mitigate/accept decisions you approve and sign (314.4(b)).</p></div></li>
           <li><span class="tick">✓</span><div><strong>Inventory and access matrix</strong><p>Every device, system, and authorized user, and what each user can reach (314.4(c)(1)–(2)).</p></div></li>
-          <li><span class="tick">✓</span><div><strong>MFA and encryption verification</strong><p>Checked answer by answer, system by system, in our in-house review. Settings, never passwords — and if anything needs clarifying, we reach out by email. Exceptions are documented honestly, with compensating controls your Qualified Individual approves (314.4(c)(3), (c)(5)).</p></div></li>
+          <li><span class="tick">✓</span><div><strong>MFA and encryption verification</strong><p>Checked answer by answer, system by system — in the checks that run on arrival, and again when the finished plan is reviewed. Settings, never passwords — and if anything needs clarifying, we reach out by email. Exceptions are documented honestly, with compensating controls your Qualified Individual approves (314.4(c)(3), (c)(5)).</p></div></li>
           <li><span class="tick">✓</span><div><strong>Vendor register with contract check</strong><p>Every provider that can touch client information, whether its contract actually commits it to safeguards, and a reassessment date (314.4(f)).</p></div></li>
           <li><span class="tick">✓</span><div><strong>Incident response plan</strong><p>Roles, steps, and the real notification clocks, including pre-drafted FTC notification content and a matrix for the states your clients live in (314.4(h), (j)).</p></div></li>
           <li><span class="tick">✓</span><div><strong>Training pack</strong><p>A session outline tied to your firm's own risks, a plain-English rules-of-behavior sheet your staff will actually read, and signed acknowledgment forms (314.4(e)(1)).</p></div></li>
@@ -306,24 +304,62 @@ footer a:hover{border-color:#ffffff}
 
       <div class="panel gold">
         <h3>Safeguards Year</h3>
-        <p class="panel-sub">Ongoing · Keeps the program current under 314.4(g)</p>
-        <p style="color:var(--text-2);font-size:.97rem;line-height:1.7;margin:0 0 18px">The rule requires the program to stay current (314.4(g)) — a plan written once and shelved ages out fast. Safeguards Year includes:</p>
+        <p class="panel-sub">Ongoing · Optional · Quarterly briefs, filed in your evidence binder</p>
+        <p style="color:var(--text-2);font-size:.97rem;line-height:1.7;margin:0 0 18px">The rule requires your program to stay current (314.4(g)) — and staying current starts with knowing what changed. Safeguards Year includes:</p>
         <ul class="plain-list">
-          <li>Annual review and re-issue before PTIN season, with a refreshed questionnaire and risk assessment</li>
-          <li>Your QI annual report drafted for your signature</li>
-          <li>Quarterly one-page threat and regulatory briefs in plain English</li>
-          <li>Plan amendments when the rules change</li>
-          <li>An annual tabletop exercise walking through a realistic incident</li>
-          <li>An annual vendor reassessment</li>
-          <li>Incident support by email to help you work your own plan (not forensic or legal services)</li>
-          <li>A PTIN-season readiness check each October</li>
+          <li>A quarterly plain-English threat and regulatory brief, delivered by email</li>
+          <li>Every brief filed in your firm's evidence binder, so the record stays complete</li>
         </ul>
+        <p style="color:var(--text-2);font-size:.97rem;line-height:1.7;margin:14px 0 0">The Year does not update the plan itself. When your firm or the rules change enough to need it, a refresh or rebuild is a new Core Build at the build price — stated plainly, before you ever sign.</p>
         <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line-soft)">
-          <a class="btn btn-gold" href="mailto:wisptrust@gmail.com?subject=Join%20the%20founding%20list%20—%20VeriWISP" style="width:100%">Join the founding list</a>
+          <a class="btn btn-gold" href="mailto:veriwisp@gmail.com?subject=Join%20the%20founding%20list%20—%20VeriWISP" style="width:100%">Join the founding list</a>
           <p style="text-align:center;color:var(--muted);font-size:.84rem;margin:10px 0 0">Free to join · No obligation</p>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- CADENCE -->
+<section id="cadence">
+  <div class="wrap">
+    <p class="kicker">The calendar the rule sets</p>
+    <h2>How often does a plan need attention?</h2>
+    <p class="sub">You don't rewrite your plan every year — you maintain it. The Safeguards Rule treats the plan as a living document and sets a rhythm around it. This is that rhythm, with the citations, so you can check it yourself.</p>
+
+    <div class="grid-problem">
+      <article class="problem-card">
+        <span class="num">01</span>
+        <h3>Every year — review the risk assessment</h3>
+        <p>Your program has to be based on a written risk assessment (314.4(b)) and adjusted as testing, monitoring, and changes come in (314.4(g)). Once a year, sit down with it: new threats, new software, new people — and update it in writing.</p>
+      </article>
+      <article class="problem-card">
+        <span class="num">02</span>
+        <h3>Every year — test the safeguards</h3>
+        <p>Penetration testing once a year, and vulnerability assessments every six months — or continuous monitoring of your systems instead (314.4(d)(2)). Firms under the 5,000-consumer line are exempt from that paragraph; the duty to monitor whether your safeguards actually work (314.4(d)(1)) applies to everyone. We document your exact position in writing, either way.</p>
+      </article>
+      <article class="problem-card">
+        <span class="num">03</span>
+        <h3>Every year — train the team</h3>
+        <p>Security awareness training for everyone with access to client information, with qualified, up-to-date instruction (314.4(e)). The rule ties refreshers to changing risks; the working standard firms follow is once a year, and your training pack is built for exactly that cycle.</p>
+      </article>
+      <article class="problem-card">
+        <span class="num">04</span>
+        <h3>Every year — the QI reports</h3>
+        <p>Your Qualified Individual reports to your firm's leadership at least once a year — the state of the program, the risk assessment, and what's recommended (314.4(i)). Smaller firms are exempt from that paragraph; we prepare the report anyway, because it's the meeting where next year's fixes get approved. Your build includes the template.</p>
+      </article>
+      <article class="problem-card">
+        <span class="num">05</span>
+        <h3>Whenever something changes — update the plan</h3>
+        <p>New software, a new hire with access, a new vendor, a new office, an incident: the rule expects the program to be evaluated and adjusted when things materially change (314.4(g)) — at the moment of the change, not at year-end. A plan that describes last year's firm is a gap list waiting to be found.</p>
+      </article>
+      <article class="problem-card">
+        <span class="num">06</span>
+        <h3>Every December 31 — the attestation comes due</h3>
+        <p>All PTINs expire December 31, and the renewal (Form W-12, line 11) asks you to acknowledge the plan requirement again. Renewal season doesn't create the duty — it just asks whether you met it. A plan maintained on the rhythm above makes that a signature, not a scramble.</p>
+      </article>
+    </div>
+    <p class="sub" style="margin-top:26px">None of this is a second purchase hiding in the fine print: your VeriWISP build ships with this calendar in it — the dates live in your evidence binder from day one. Safeguards Year adds a quarterly plain-English brief, filed in that binder, so rule changes and new threats reach you as they come. And when a change is big enough that the plan itself needs rewriting, that is a refresh or rebuild at the build price — stated plainly, before you ever sign.</p>
   </div>
 </section>
 
@@ -363,16 +399,26 @@ footer a:hover{border-color:#ffffff}
       </article>
 
       <article class="price-card">
+        <h3>Core WISP Build — 11–25 staff</h3>
+        <div class="price">$999 <small>one-time</small></div>
+        <p class="desc">The same complete build, sized for a firm of eleven to twenty-five — every user, device, and vendor documented the same careful way. Firms above 25 staff are a custom quote, confirmed in writing before any work starts.</p>
+        <ul>
+          <li>Everything in the 4–10 staff build</li>
+          <li>Access matrix across all staff roles</li>
+          <li>Vendor register with contract checks</li>
+          <li>Training pack &amp; acknowledgment forms</li>
+          <li>QI paperwork &amp; annual-report template</li>
+        </ul>
+      </article>
+
+      <article class="price-card">
         <h3>Safeguards Year — Ongoing</h3>
         <div class="price">$49 <small>/ month</small></div>
         <div class="price-alt">or $490 / year</div>
-        <p class="desc">Keep the program current: annual re-issue before PTIN season, quarterly briefs, rule-change amendments, and incident support while you work your plan.</p>
+        <p class="desc">Stay informed while your plan ages: a quarterly plain-English threat and regulatory brief by email, filed in your evidence binder. The Year does not update the plan itself — a refresh or rebuild is a new Core Build.</p>
         <ul>
-          <li>Annual review &amp; re-issue</li>
-          <li>QI annual report drafted for signature</li>
           <li>Quarterly threat &amp; regulatory briefs</li>
-          <li>Annual tabletop exercise</li>
-          <li>October PTIN-season readiness check</li>
+          <li>Every brief filed in your evidence binder</li>
         </ul>
       </article>
     </div>
@@ -390,19 +436,48 @@ footer a:hover{border-color:#ffffff}
   <div class="wrap">
     <p class="kicker">How it works</p>
     <h2>Four steps, about 30 minutes of your time.</h2>
-    <p class="sub">Your only job is the questionnaire. Your intake is personally reviewed by a Client Verification Specialist in-house, and your plan is delivered within 24 to 48 hours of your submission.</p>
+    <p class="sub">Your only job is the questionnaire. Your submission is machine-checked on arrival — anything flagged is held for a personal ruling — and your plan is delivered within 24 to 48 hours of your submission.</p>
 
     <div class="steps">
       <div class="step"><div class="step-no">1</div><div><h3>Questionnaire — about 30 minutes</h3><p>Operational facts only: staff, software, devices, vendors, office setup — answered firsthand, by whoever knows each part of your firm. The form itself tells you what never to send — no client data, no credentials. When you submit, your confirmation is instant.</p></div></div>
-      <div class="step"><div class="step-no">2</div><div><h3>Reviewed by a Client Verification Specialist — within 24 to 48 hours</h3><p>Your intake is personally reviewed by a Client Verification Specialist — a person, not a program — who checks every answer we received against the Safeguards Rule and your firm's own facts. If anything needs clarifying, we reach out by email. Nothing unconfirmed is written into your plan as fact; it goes on the gap list with a fix and a date.</p></div></div>
+      <div class="step"><div class="step-no">2</div><div><h3>Checks &amp; rulings — within 24 to 48 hours</h3><p>Your submission is machine-checked the moment it arrives — completeness, internal consistency, and our standing data rule. Anything the checks flag is held for a personal ruling by a Client Verification Specialist before anything is built from it. If anything needs clarifying, we reach out by email. Nothing unconfirmed is written into your plan as fact; it goes on the gap list with a fix and a date. Your finished plan is then personally reviewed by a Client Verification Specialist before it goes out.</p></div></div>
       <div class="step"><div class="step-no">3</div><div><h3>Plan built from your confirmed facts</h3><p>We write your plan around your firm — the plan itself, the incident response plan, the evidence binder, and your gap list — and deliver it within 24 to 48 hours of your submission.</p></div></div>
-      <div class="step"><div class="step-no">4</div><div><h3>Sign &amp; adopt</h3><p>You review the finished plan and sign its adoption page as your firm's Qualified Individual — that's what puts it in force. If you choose Safeguards Year, the annual review cycle starts from your signing.</p></div></div>
+      <div class="step"><div class="step-no">4</div><div><h3>Sign &amp; adopt</h3><p>You review the finished plan and sign its adoption page as your firm's Qualified Individual — that's what puts it in force. If you choose the Safeguards Year, your quarterly briefs start from your signing.</p></div></div>
     </div>
 
     <div style="text-align:center;margin-top:30px">
       <a class="btn btn-gold" href="/sample-plan-preview.pdf" target="_blank" rel="noopener">See a sample plan</a>
       <p style="color:var(--on-bg);font-size:.9rem;margin:12px auto 0;max-width:640px">A sample plan from a fictional firm — yours is built from your firm's own answers.</p>
     </div>
+  </div>
+</section>
+
+
+<!-- WE STORE NOTHING — the three layers (Douglas's order, Nov 15, 2026) -->
+<section id="layers">
+  <div class="wrap">
+    <p class="kicker">We store nothing</p>
+    <h2>Three layers between your clients' data and us.</h2>
+    <p class="sub">This is what "we store nothing" means in practice. Three layers stand between your clients' data and us — by design, not by promise.</p>
+
+    <div class="grid-layers">
+      <article class="problem-card">
+        <span class="num">Layer 1</span>
+        <h3>The intake refuses it</h3>
+        <p>Our questionnaire never asks for taxpayer or borrower data. It opens by telling you not to send any, and every question is built so the answer never requires it — we ask whether your firm has an EFIN, never what it is.</p>
+      </article>
+      <article class="problem-card">
+        <span class="num">Layer 2</span>
+        <h3>The machine checks it on arrival</h3>
+        <p>The moment a submission lands, automated checks scan the whole of it — for fields that would hold taxpayer, borrower, or credential data, for anything written in Social Security number format, and for completeness and consistency besides. If prohibited data is found, generation is refused — the plan cannot be built until it is removed. Anything else the checks flag holds the submission for a personal ruling.</p>
+      </article>
+      <article class="problem-card">
+        <span class="num">Layer 3</span>
+        <h3>A person rules on it — and reviews the plan</h3>
+        <p>No flagged submission moves forward until a Client Verification Specialist has personally ruled on what the checks found — before anything is built from those answers. And every finished plan is personally reviewed by a Client Verification Specialist before it goes out.</p>
+      </article>
+    </div>
+    <p style="color:var(--on-bg);max-width:760px;margin:26px auto 0;text-align:center">And if anything ever got past all three layers, our contract's data rule fires: it is deleted the same day, the deletion is logged, and you are told in writing.</p>
   </div>
 </section>
 
@@ -426,7 +501,7 @@ footer a:hover{border-color:#ffffff}
         <span class="go">Enter the mortgage door &rarr;</span>
       </a>
     </div>
-    <p class="under" style="color:var(--on-bg-muted);font-size:.9rem;max-width:640px;margin:22px auto 0">Another kind of financial institution — finance company, collection agency, check casher, auto dealer? More doors are coming. Email wisptrust@gmail.com and tell us your industry.</p>
+    <p class="under" style="color:var(--on-bg-muted);font-size:.9rem;max-width:640px;margin:22px auto 0">Another kind of financial institution — finance company, collection agency, check casher, auto dealer? More doors are coming. Email veriwisp@gmail.com and tell us your industry.</p>
   </div>
 </section>
 
@@ -439,7 +514,7 @@ footer a:hover{border-color:#ffffff}
     <div class="faq-list" id="faqList">
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Who are you, and what exactly do you do? <span class="chev">+</span></button>
-        <div class="faq-a"><p>VeriWISP builds Written Information Security Programs for tax firms, operated by MVP Forge LLC. Our work is verification: you submit your firm's information on the intake form, and a Client Verification Specialist reviews every answer in-house — a person, checking your answers against the FTC Safeguards Rule — before your plan is built. If anything needs clarifying, we reach out by email; nothing is written into your plan as fact that your answers don't support, and anything unconfirmed goes on the gap list instead. The plan itself is built clause-by-clause against the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">FTC Safeguards Rule (16 CFR Part 314)</a>, following the outline in IRS Publication 5708 — your firm's verified information, structured to the federal rule. It is not a template pulled from a database. We are not a law firm, a tax advisor, or a security firm; we do not design your security, and we never receive or hold your client data. You review the finished plan and sign it as your firm's own Qualified Individual.</p></div>
+        <div class="faq-a"><p>VeriWISP builds Written Information Security Programs for tax firms, operated by MVP Forge LLC. Our work is verification: you submit your firm's information on the intake form, and your submission is machine-checked the moment it arrives — completeness, internal consistency, and our standing data rule — with anything the checks flag held for a personal ruling by a Client Verification Specialist before anything is built from it. Your finished plan is then personally reviewed by a Client Verification Specialist before it goes out. If anything needs clarifying, we reach out by email; nothing is written into your plan as fact that your answers don't support, and anything unconfirmed goes on the gap list instead. The plan itself is built clause-by-clause against the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">FTC Safeguards Rule (16 CFR Part 314)</a>, following the outline in IRS Publication 5708 — your firm's verified information, structured to the federal rule. It is not a template pulled from a database. We are not a law firm, a tax advisor, or a security firm; we do not design your security, and we never receive or hold your client data. You review the finished plan and sign it as your firm's own Qualified Individual.</p></div>
       </div>
 
       <div class="faq-item">
@@ -474,7 +549,7 @@ footer a:hover{border-color:#ffffff}
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">What will it cost, all in? <span class="chev">+</span></button>
-        <div class="faq-a"><p>The build is $549 (solo / 1–3 people) or $749 (4–10 staff), one-time. Keeping it current is $49/month or $490/year if you want us to run the annual cycle with you — optional, and you can do the annual review yourself with the checklists in your binder. There are no per-seat fees. Optional extras exist (for example, notification matrices for firms with clients in many states, or extra training sessions for new staff) and are priced before any work starts.</p></div>
+        <div class="faq-a"><p>The build is $549 (solo / 1–3 people), $749 (4–10 staff), or $999 (11–25 staff), one-time; firms above 25 staff are a custom quote. Keeping it current is the optional Safeguards Year at $49/month or $490/year — a quarterly plain-English threat and regulatory brief by email, filed in your evidence binder, so you hear about rule changes as they come. The Year does not update the plan itself; a refresh or rebuild is a new Core Build at the build price, and you can run the annual review yourself with the checklists in your binder. There are no per-seat fees. Optional extras exist (for example, notification matrices for firms with clients in many states, or extra training sessions for new staff) and are priced before any work starts.</p></div>
       </div>
 
       <div class="faq-item">
@@ -494,7 +569,12 @@ footer a:hover{border-color:#ffffff}
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">What happens if I have an incident later? <span class="chev">+</span></button>
-        <div class="faq-a"><p>You work your incident response plan: it has the contact card, the containment steps, and every notification clock pre-drafted. Safeguards Year clients can reach us by email for help executing the plan's checklists. Two things we are not: a forensic firm and a law firm. Your first calls in a serious incident are your attorney and your insurer — the plan says so, in that order.</p></div>
+        <div class="faq-a"><p>You work your incident response plan: it has the contact card, the containment steps, and every notification clock pre-drafted. Two things we are not: a forensic firm and a law firm. Your first calls in a serious incident are your attorney and your insurer — the plan says so, in that order.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How often do I have to redo my plan? <span class="chev">+</span></button>
+        <div class="faq-a"><p>You don't redo it — you maintain it. The rule treats the plan as a living document: review the risk assessment every year (314.4(b), (g)), test the safeguards on a yearly and twice-yearly cycle (314.4(d)), refresh staff training every year (314.4(e)), have your Qualified Individual report to leadership every year (314.4(i)), and update the plan whenever something material changes — new software, new staff, a new vendor, an incident. The full calendar, with citations, is in <a href="#cadence" style="color:inherit;text-decoration:underline">the cadence section above</a>. Your build ships with those dates in your evidence binder, so the rhythm is set from day one.</p></div>
       </div>
 
       <div class="faq-item">
@@ -511,16 +591,16 @@ footer a:hover{border-color:#ffffff}
     <p class="kicker" style="text-align:center">Final word</p>
     <h2>Renewal season is the deadline you already have.</h2>
     <p>Every PTIN expires December 31, and line 11 of the renewal asks about the plan. Build it now, while the build can still be done carefully — and start January with a plan that's already true.</p>
-    <p style="font-size:.9rem;color:var(--on-bg-muted);margin-top:16px">Write to <a href="mailto:wisptrust@gmail.com" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px">wisptrust@gmail.com</a> — tell us your firm size and we'll hold your place.</p>
+    <p style="font-size:.9rem;color:var(--on-bg-muted);margin-top:16px">Write to <a href="mailto:veriwisp@gmail.com" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px">veriwisp@gmail.com</a> — tell us your firm size and we'll hold your place.</p>
   </div>
 </div>
 
 <footer>
   <div class="wrap footer-in">
     <div class="footer-brand">VeriWISP™ <span>· MVP Forge LLC</span></div>
-    <div style="color:var(--on-bg-2);font-size:.92rem">Contact: <a href="mailto:wisptrust@gmail.com">wisptrust@gmail.com</a></div>
+    <div style="color:var(--on-bg-2);font-size:.92rem">Contact: <a href="mailto:veriwisp@gmail.com">veriwisp@gmail.com</a></div>
     <p style="text-align:center;font-weight:800;color:#ffffff;font-size:1.08rem;letter-spacing:.05em;margin:22px 0 0">*** DISCLAIMER ***</p>
-    <p class="disclaimer">This service provides general information and documentation support — not legal, tax, or security-engineering advice. No document can guarantee compliance or prevent a breach.</p>
+    <p class="disclaimer">This service provides general information and documentation support only — not legal, tax, or security-engineering advice. No document can guarantee compliance or prevent a breach.</p>
     <p class="disclaimer" style="font-size:.82rem;margin-top:-8px">Citations refer to the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">FTC Safeguards Rule (16 CFR Part 314)</a>, IRS Publication 5708, and Form W-12 as published. Have your attorney review your finished plan for your circumstances.</p>
   </div>
 </footer>

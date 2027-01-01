@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriWISP — Cuestionario de ingreso para corredores hipotecarios</title>
+<style>
+  :root{
+    --navy:#0e2a47; --navy2:#16406b; --slate:#43536a; --slate-light:#6b7a8d;
+    --line:#d3dbe4; --bg:#2e6394; --panel:#e9eff5; --ink:#22303e; --white:#ffffff;
+    --ok:#14532d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI",Calibri,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+  .brandstrip{background:#ffffff;border-bottom:1px solid #dfe6ee}
+  .strip-in{max-width:860px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px}
+  .strip-mark{height:36px;width:auto;display:block}
+  .brandhome{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;cursor:pointer}
+  .brandhome:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+  .strip-text{line-height:1}
+  .strip-name{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;font-weight:700;color:#14232f}
+  .strip-sub{display:block;font-size:.56rem;letter-spacing:.22em;color:#2e5d43;font-weight:700;margin-top:2px}
+  .strip-right{margin-left:auto;font-size:.75rem;color:#5a6a76;white-space:nowrap}
+  @media (max-width:640px){.strip-right{display:none}}
+  header{background:var(--navy);color:var(--white);padding:26px 20px 22px;border-bottom:3px solid #c9a227}
+  header .wrap{max-width:860px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:24px;font-weight:600;letter-spacing:.2px;text-align:center}
+  header p{margin:0;color:#c7d5e4;font-size:14px}
+  main{max-width:860px;margin:0 auto;padding:20px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:8px;
+        padding:18px 20px;margin:0 0 18px}
+  form#intake{background:var(--white);border:1px solid var(--line);border-radius:8px;
+        padding:4px 20px 14px;margin:0 0 18px}
+  #intake h2.section{display:none}
+  .notice{border-left:5px solid var(--navy);background:var(--panel)}
+  .notice h2{margin:0 0 8px;font-size:1.5em;color:#b91c1c}
+  .notice p{margin:0 0 10px}
+  .notice p:last-child{margin-bottom:0}
+  h2.section{font-size:18px;color:var(--navy);margin:26px 0 10px;padding-bottom:6px;
+             border-bottom:2px solid var(--navy)}
+  .q{padding:12px 0;border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .prompt{font-weight:600;margin:0 0 8px}
+  .q .prompt .n{color:var(--navy2);margin-right:6px}
+  .req{color:var(--navy2);font-weight:700}
+  .hint{color:var(--slate-light);font-size:13px;margin:4px 0 0}
+  label.field{display:block;margin:0 0 10px}
+label.field:has(+ [data-key="firm.dba"]),label.field:has(+ [data-key="firm.contact_name"]),label.field:has(+ [data-key="firm.contact_phone"]),label.field:has(+ [data-key="firm.contact_email"]),label.field:has(+ [data-key="firm.address"]),label.field:has(+ [data-key="firm.other_locations"]),label.field:has(+ [data-key="firm.years_operating"]),label.field:has(+ [data-key="firm.consumers_maintained"]),label.field:has(+ [data-key="firm.client_states"]){margin-top:18px}
+label.field:has(+ [data-key="people.qi_title"]),label.field:has(+ [data-key="people.qi_unavailable_days"]),label.field:has(+ [data-key="people.outside_access_detail"]),label.field:has(+ [data-key="people.access_removal_detail"]){margin-top:18px}
+label.field:has(+ [data-key="devices.personal_detail"]),label.field:has(+ [data-key="devices.encryption_status"]),label.field:has(+ [data-key="devices.encryption_detail"]),label.field:has(+ [data-key="devices.antivirus_product"]),label.field:has(+ [data-key="devices.antivirus_auto_update"]),label.field:has(+ [data-key="devices.old_device_disposal_detail"]){margin-top:18px}
+label.field:has(+ [data-key="software.los_deployment"]),label.field:has(+ [data-key="software.password_sharing_detail"]),label.field:has(+ [data-key="software.custom_software_detail"]){margin-top:18px}
+label.field:has(+ [data-key="mfa.methods"]),label.field:has(+ [data-key="mfa.pending_enrollments"]){margin-top:18px}
+label.field:has(+ [data-key="channels.intake_detail"]){margin-top:18px}
+label.field:has(+ [data-key="network.wifi_encryption"]),label.field:has(+ [data-key="network.guest_separation_verified"]),label.field:has(+ [data-key="network.admin_password_changed"]),label.field:has(+ [data-key="network.guest_network"]){margin-top:18px}
+label.field:has(+ [data-key="remote.method"]),label.field:has(+ [data-key="remote.who"]){margin-top:18px}
+label.field:has(+ [data-key="paper.storage_detail"]),label.field:has(+ [data-key="paper.storage_locked"]),label.field:has(+ [data-key="paper.shredding_service"]),label.field:has(+ [data-key="paper.destruction_detail"]),label.field:has(+ [data-key="paper.leaves_office_detail"]){margin-top:18px}
+label.field:has(+ [data-key="backups.scope_frequency"]),label.field:has(+ [data-key="backups.encrypted"]),label.field:has(+ [data-key="backups.restore_test_detail"]){margin-top:18px}
+label.field:has(+ [data-key="history.existing_wisp_detail"]),label.field:has(+ [data-key="history.training_records"]),label.field:has(+ [data-key="history.training_detail"]),label.field:has(+ [data-key="history.prior_incident_detail"]){margin-top:18px}
+label.field:has(+ [data-key="retention.disposal_method"]){margin-top:18px}
+label.field:has(+ [data-key="mortgage.licensed_states"]),label.field:has(+ [data-key="mortgage.nmls_recorded"]),label.field:has(+ [data-key="mortgage.covered_people"]),label.field:has(+ [data-key="mortgage.remote_officers_detail"]),label.field:has(+ [data-key="mortgage.eclosing_platform"]),label.field:has(+ [data-key="mortgage.appraisal_platform"]),label.field:has(+ [data-key="mortgage.title_provider"]),label.field:has(+ [data-key="mortgage.doc_storage"]),label.field:has(+ [data-key="mortgage.file_sharing_detail"]),label.field:has(+ [data-key="mortgage.exam_security_findings"]),label.field:has(+ [data-key="mortgage.wire_verification_detail"]){margin-top:18px}
+  label.field span{display:block;font-size:13px;color:var(--slate);margin-bottom:3px}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;
+    font:inherit;background:var(--white);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);outline-offset:0;border-color:var(--navy2)}
+  textarea{min-height:64px;resize:vertical}
+  .radios{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 6px}
+  .radios label{display:flex;gap:6px;align-items:center;font-size:14px}
+  .checks{display:flex;gap:8px 18px;flex-wrap:wrap;margin:2px 0 6px}
+  .checks label{display:flex;gap:6px;align-items:center;font-size:14px}
+  .states{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px 10px}
+  table.systems{border-collapse:collapse;width:100%;margin:4px 0 8px}
+  table.systems th,table.systems td{border:1px solid var(--line);padding:6px 8px;text-align:left;font-size:14px}
+  table.systems th{background:var(--panel);color:var(--navy);font-weight:600}
+  .rowbox{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0 0 10px;background:#fbfcfe}
+  .rowbox .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media (max-width:640px){.rowbox .grid{grid-template-columns:1fr}}
+  button{font:inherit;cursor:pointer;border-radius:5px;border:1px solid var(--navy);
+         padding:8px 16px;background:var(--white);color:var(--navy)}
+  button.primary{background:var(--navy);color:var(--white);font-weight:600;padding:12px 26px;font-size:16px}
+  button.small{padding:4px 10px;font-size:13px;border-color:var(--slate-light);color:var(--slate)}
+  .submitbar{text-align:center;padding:10px 0 4px}
+  #errors{display:none;border:1px solid #9c2b2b;background:#fdf0f0;color:#7c1d1d;border-radius:8px;padding:14px 18px;margin:0 0 18px}
+  #confirmation{display:none;border:2px solid var(--navy);background:var(--white);border-radius:8px;padding:20px 22px;margin:0 0 18px}
+  #confirmation h2{margin:0 0 8px;color:var(--ok);font-size:19px}
+  #confirmation .ref{font-size:17px;font-weight:700;color:var(--navy)}
+  #confirmation .reviewer{display:flex;gap:14px;align-items:center;margin:12px 0}
+  #confirmation .reviewer-photo{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid var(--navy)}
+  #confirmation .reviewer p{margin:0}
+  #restored{display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+            padding:12px 16px;margin:0 0 18px;color:var(--navy)}
+  #saveState{color:var(--slate-light);font-size:13px;text-align:right;max-width:860px;margin:0 auto;padding:0 20px}
+  .rulelink{display:block;text-decoration:none;background:linear-gradient(180deg,#ffffff,#eef4fb);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 18px;box-shadow:inset 0 1px 0 #ffffff,0 6px 16px rgba(10,20,30,.18);transition:transform .12s ease,box-shadow .12s ease}
+  .rulelink:hover{filter:brightness(1.03)}
+  .rulelink:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff,0 2px 6px rgba(10,20,30,.18)}
+  .rulelink b{display:block;font-size:17px;color:var(--navy);margin-bottom:2px}
+  .rulelink span{font-size:13.5px;color:#33475b;line-height:1.45}
+  .rulelink:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+  #submitCard h2{margin:0 0 8px;font-size:17px;color:var(--navy)}
+  .faq{max-width:860px;margin:26px auto 0;padding:0 20px}
+  .faq h2{font-size:19px;color:var(--navy);margin:0 0 4px}
+  .faq .faq-sub{color:var(--slate);font-size:13.5px;margin:0 0 12px}
+  details.faq-item{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 8px}
+  details.faq-item summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:14.5px}
+  details.faq-item p{font-size:13.5px;line-height:1.55;color:#222;margin:8px 0 4px}
+  footer{max-width:860px;margin:0 auto;padding:6px 20px 34px;color:rgba(255,255,255,.75);
+         font-size:13px;text-align:center}
+  footer .badge{color:var(--white);font-weight:600;letter-spacing:.4px}
+  #sfHead{position:sticky;top:0;background:var(--white);border-bottom:2px solid #1565c0;padding:10px 4px;z-index:50;margin-bottom:6px}
+  #sfLabel{font-weight:700;font-size:16px;color:var(--ink)}
+  #sfSection{font-size:13px;color:var(--slate);margin-top:2px}
+  #sfBarWrap{background:#e3e7ea;height:10px;border-radius:5px;margin-top:8px}
+  #sfBar{background:#1565c0;height:10px;border-radius:5px;width:2%;transition:width .25s}
+  #sfNav{display:flex;gap:12px;margin:22px 0 8px}
+  #sfNav button{flex:1;padding:16px;font-size:17px;border-radius:10px;border:2px solid #1565c0;cursor:pointer}
+  #sfBack{background:var(--white);color:#1565c0}
+  #sfNext{background:#1565c0;color:#fff;font-weight:700}
+  #sfNav button:disabled{opacity:.35;cursor:default}
+  #sfReview{display:none;background:#eef4fb;border:1.5px solid #1565c0;border-radius:10px;padding:14px;margin:14px 0}
+  #sfReview li{margin:4px 0;font-size:14px}
+  #sfReview .sfGate{background:#fdf1f1;border:1.5px solid #b91c1c;border-radius:10px;padding:12px 14px;margin:0 0 14px}
+  #sfReview .sfGate strong{color:#b91c1c}
+  #sfReview .sfGateDet{font-size:13px;color:#7f1d1d}
+  .sfDone{color:#1565c0;font-weight:700}.sfOpen{color:#a15c00;font-weight:700}
+.notice .hl{background:#ffe95e;padding:1px 0}
+
+/* VeriWISP help ⓘ — added 2026-11-12 at Douglas's order: simple words, hidden until clicked */
+.helpwrap{margin:2px 0 10px;display:block}
+.helpbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.5px solid #1d4e89;background:linear-gradient(180deg,#3a7bd5,#1d4e89);color:#fff;font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:19px;line-height:1;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55);vertical-align:middle;transition:transform .12s,box-shadow .12s}
+.helpbtn:active{transform:translateY(1px);box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.helpbtn:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.helplabel{margin-left:8px;font-size:14px;color:#1d4e89;font-weight:600;vertical-align:middle}
+.helppanel{margin-top:8px;padding:12px 14px;background:#eef5ff;border:1px solid #bcd4f5;border-radius:10px;font-size:16px;line-height:1.5;color:#14324f}
+.helppanel[hidden]{display:none}
+
+  /* Client feedback — dots rating + comment, final screen (Douglas's order, 2026-12-12) */
+  #fbCard{border:1.5px solid #1565c0;margin:18px 0 4px}
+  #fbCard .fbTitle{font-weight:700;font-size:16px;color:var(--navy);margin:0 0 2px}
+  #fbCard .fbSub{color:var(--slate);font-size:13.5px;margin:0 0 10px}
+  .fbDots{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+  .fbEnd{font-weight:700;color:var(--slate);font-size:14px;padding:0 5px}
+  .fbDot{width:44px;height:44px;min-width:44px;padding:0;border:none;background:transparent;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none;transition:transform .12s ease,box-shadow .12s ease}
+  .fbDot .dot{display:block;width:16px;height:16px;border-radius:50%;border:2px solid #1565c0;background:transparent;transition:background .12s ease}
+  .fbDot:hover{box-shadow:0 2px 6px rgba(10,20,30,.18)}
+  .fbDot:active{transform:translateY(1px)}
+  .fbDot.sel .dot{background:#1565c0}
+  .fbDot:focus-visible{outline:3px solid #f2b705;outline-offset:1px}
+  #fbCard .fbGuard{color:var(--slate);font-size:13px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="brandstrip">
+  <div class="strip-in">
+    <a class="brandhome" href="/es/" aria-label="VeriWISP — volver a la página principal"><img class="strip-mark" src="../../../logo-mark.png" alt="Logotipo de VeriWISP">
+    <span class="strip-text"><span class="strip-name"><span style="color:#1E5B3F">Veri</span><span style="color:#000000">WISP</span><sup style="font-size:.42em;vertical-align:super">™</sup></span><span class="strip-sub">PLANIFICACIÓN DE SEGURIDAD VERIFICADA</span></span></a>
+    <div class="strip-right">Operado por MVP Forge LLC</div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <h1>VeriWISP — Cuestionario de ingreso para corredores hipotecarios</h1>
+    <p>La información que necesitamos para elaborar el Written Information Security Plan de su empresa. Este formulario funciona por completo en su navegador: no se transmite nada mientras usted escribe.</p>
+  </div>
+</header>
+<div style="background:#2e6394;color:#fff;text-align:center;padding:8px 12px;font-weight:700;letter-spacing:1.2px;font-size:13px">WISP PARA CORREDORES HIPOTECARIOS</div>
+<div id="saveState"></div>
+<main>
+  <div id="restored">
+    <strong>Su progreso guardado fue restaurado.</strong> Este formulario se guarda automáticamente en este dispositivo mientras escribe, así que una falla, una pestaña cerrada o una batería agotada no pierden nada.
+    <div style="margin-top:8px"><button type="button" class="small" id="clearTop">Empezar de nuevo — borrar las respuestas guardadas</button></div>
+  </div>
+
+  <div class="card notice">
+    <h2>⚠ Lea esto primero — qué NO debe enviarnos</h2>
+    <p><strong>No nos envíe ningún dato de prestatarios. Nunca.</strong></p>
+    <p><span class="hl">Eso significa: ningún nombre de prestatario, ningún número de Seguro Social, ningún expediente de préstamo ni nada contenido en uno, ningún informe de crédito, ningún talón de pago ni estado de cuenta bancario, ninguna contraseña ni código de acceso, y tampoco su número de NMLS ID en sí (solo le preguntaremos si está <em>registrado en sus propios registros</em>).</span></p>
+    <p>Este cuestionario pregunta únicamente sobre <strong>cómo opera su empresa</strong>: personal, programas, dispositivos, proveedores y la configuración de la oficina. Eso es todo lo que necesitamos para elaborar su plan, y es todo lo que estamos dispuestos a recibir. Si algo de esta lista le tienta a adjuntar un documento de un prestatario, deténgase y descríbalo solo en términos generales ("unos 300 expedientes de préstamos activos", no los expedientes).</p>
+    <p>Por qué somos estrictos en esto: sus prestatarios le confiaron su información para su préstamo, nunca para este servicio. Compartirla con nosotros nunca es necesario para elaborar su plan, y mantenerla fuera de ambos sistemas protege a sus prestatarios, a usted y a nosotros.</p>
+    <p>Si se da cuenta de que nos envió datos de prestatarios por error, avísenos el mismo día. Los eliminamos, registramos la eliminación y se lo confirmamos por escrito.</p>
+  </div>
+
+  <a class="rulelink" href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314" target="_blank" rel="noopener" aria-label="Lea la FTC Safeguards Rule, 16 CFR Part 314 — texto oficial completo en eCFR (se abre en una pestaña nueva)"><b>Lea la regla usted mismo</b><span>La FTC Safeguards Rule (16 CFR Part 314): el estándar conforme al cual se elabora este plan. Texto oficial completo, directamente de eCFR.</span></a>
+
+  <div class="card">
+    <h2>Quién debe completar este formulario</h2>
+    <p><strong>Estas respuestas deben venir de la persona que realmente conoce cada parte de su empresa, de primera mano.</strong></p>
+    <p>No hay llamada de verificación: un Especialista en Verificación de Clientes revisa sus respuestas internamente, y su plan se elabora a partir de lo que usted envía; por eso este formulario es la única fuente de información, y solo funciona de primera mano. Si otra persona se encarga de alguna parte de su empresa — un gerente de oficina, su cónyuge, su persona de TI — pida a esa persona que complete sus secciones, o siéntese con ella mientras responde. Si no sabe una respuesta, dígalo en el recuadro en lugar de adivinar: le daremos seguimiento por correo electrónico, y todo lo que no se confirme irá a la lista de brechas de su plan en lugar de escribirse como un hecho.</p>
+    <p>Si usted es el propietario de la empresa y un miembro de su personal completa este formulario, lea cada respuesta antes de enviarlo: el plan terminado lleva su firma como el Qualified Individual de la empresa, y firmarlo significa que usted respalda estas respuestas.</p>
+  </div>
+
+  <div id="errors"></div>
+  <div id="confirmation"></div>
+  <form id="intake" novalidate></form>
+
+  <div class="card" id="submitCard">
+    <h2>Paso 2 — Envíe sus respuestas</h2>
+    <p>No hay ninguna llamada que programar. Cuando termine, sus respuestas se nos envían directamente — no tiene que descargar ni enviarse nada por correo — y su envío queda registrado.</p>
+    <label class="field"><span>Correo electrónico para la confirmación de su envío y cualquier pregunta de seguimiento <span class="req">*</span></span><input type="text" id="bkEmail"></label>
+    <label class="field"><span>Mejor número de contacto <span class="req">*</span></span><input type="text" id="bkPhone"></label>
+    <p class="hint" id="submitEcho"></p>
+    <p><strong>Cómo funciona el envío:</strong> el botón Finalizar, a continuación, revisa sus respuestas obligatorias, nos envía su archivo de respuestas directamente y muestra la confirmación de su envío en esta página con su número de referencia. También se descarga una copia del archivo para sus propios registros, y confirmamos la recepción por correo electrónico.</p>
+  </div>
+
+  <div class="submitbar">
+    <button type="button" class="primary" id="submitBtn">Finalizar — enviar mis respuestas</button>
+    <p class="hint">Al enviar, sus respuestas llegan directamente a nosotros y la confirmación de su envío aparece en esta página. Una copia del archivo se descarga para sus registros.</p>
+  </div>
+<section class="faq">
+  <h2>Preguntas que nos hacen las empresas</h2>
+  <p class="faq-sub">Respuestas directas, por escrito: la mayoría de las empresas encuentra aquí la suya antes de contactarnos. Para cualquier otra cosa, escríbanos a veriwisp@gmail.com y le responderemos por escrito.</p>
+<details class="faq-item"><summary>¿Quiénes son ustedes y qué hacen exactamente?</summary><p>VeriWISP elabora Written Information Security Programs (WISP) para corredores hipotecarios, operado por MVP Forge LLC. Nuestro trabajo es la verificación: usted envía la información de su empresa en el formulario de ingreso, y su envío se verifica automáticamente en el momento en que llega — integridad, coherencia interna y nuestra regla permanente sobre datos — y todo lo que las verificaciones marquen quedará en espera de una decisión personal de un Especialista en Verificación de Clientes antes de que se elabore nada a partir de ello. Su plan terminado es luego revisado personalmente por un Especialista en Verificación de Clientes antes de enviarse. Si algo necesita aclaración, nos comunicamos por correo electrónico; nada se escribe en su plan como un hecho que sus respuestas no respalden, y todo lo que no se confirme va a la lista de brechas. El plan en sí se elabora cláusula por cláusula conforme a la FTC Safeguards Rule (16 CFR Part 314): la información verificada de su empresa, estructurada según la regla federal. No es una plantilla sacada de una base de datos. No somos un despacho de abogados, ni un prestamista, ni una empresa de seguridad; no diseñamos su seguridad, y nunca recibimos ni conservamos los datos de sus prestatarios. Usted revisa el plan terminado y lo firma como el propio Qualified Individual de su empresa.</p></details>
+<details class="faq-item"><summary>¿Tienen licencia para hacer esto?</summary><p>No — porque no existe ninguna licencia para este trabajo. La FTC Safeguards Rule (16 CFR Part 314) pone el deber sobre su empresa: los corredores hipotecarios son instituciones financieras nombradas en la regla (314.2(h)(2)(xi)), y la propia empresa debe desarrollar, implementar y mantener un programa escrito de seguridad de la información (314.3(a)). La regla no crea ninguna licencia, registro ni certificación para las personas que ayudan a redactar el plan. VeriWISP es una empresa de documentación de cumplimiento — no un despacho de abogados, ni un prestamista, ni una empresa de seguridad. El propietario de su empresa revisa el plan terminado, lo adopta y firma como el propio Qualified Individual de la empresa (314.4(a)). No afirmamos contar con la aprobación ni el respaldo de la FTC ni de ningún otro regulador.</p></details>
+<details class="faq-item"><summary>¿De verdad necesito uno?</summary><p>Si su empresa maneja información financiera de clientes — y una correduría hipotecaria lo hace por definición — la FTC Safeguards Rule (16 CFR Part 314) exige un programa escrito de seguridad de la información con un Qualified Individual designado. Los corredores hipotecarios y los prestamistas son instituciones financieras nombradas en la regla. Los exámenes estatales de licencias verifican exactamente este programa, y los compradores de préstamos lo piden cada vez más por contrato. Así que, para una empresa en actividad, sí — es un deber permanente, no un extra opcional.</p></details>
+<details class="faq-item"><summary>Soy una empresa de una sola persona — ¿esto me aplica?</summary><p>Le aplica una versión más reducida, y le diremos exactamente qué partes. Conforme a 16 CFR 314.6, las empresas que mantienen información de menos de 5,000 consumidores están exentas de algunos elementos del programa escrito (el requisito del plan escrito de respuesta a incidentes y ciertas disposiciones sobre pruebas, entre ellos). Los deberes centrales no se eximen a ningún tamaño: tener un programa, designar un Qualified Individual, aplicar salvaguardas, supervisar a los proveedores — y el deber de notificación de filtraciones de la FTC en 314.4(j) aplica a toda empresa. Su plan establece su posición conforme a 314.6 por escrito, de modo que lo que le aplica queda documentado, no supuesto.</p></details>
+<details class="faq-item"><summary>¿Qué necesitan de mí?</summary><p>El cuestionario — unos 30 minutos, respondido de primera mano por quien conozca cada parte de su empresa — sobre cómo opera su empresa: su personal y sus funciones, sus programas, sus dispositivos, sus proveedores, la configuración de su oficina. Además, una dirección de correo electrónico donde podamos localizarle. Para algunos ajustes (autenticación multifactor, cifrado, copias de seguridad), responda desde la propia pantalla de configuración cuando pueda, para que el plan establezca hechos, no recuerdos; si necesitamos algo más, se lo pediremos por correo electrónico. Esa es toda la información que necesitamos — no hay ninguna llamada.</p></details>
+<details class="faq-item"><summary>¿Verán alguna vez los expedientes de préstamos de mis prestatarios?</summary><p>No. Nunca se pide, nunca se acepta. No recopilamos nombres de prestatarios, números de Seguro Social, expedientes de préstamos ni nada contenido en ellos, informes de crédito, datos bancarios ni contraseñas — y no pedimos su número de NMLS ID en sí, solo si está registrado en sus propios registros. Nuestro formulario de ingreso está diseñado para rechazar esos datos, y si algo de ese tipo llegara alguna vez por error, se elimina el mismo día, la eliminación se registra y se lo confirmamos por escrito. Elaborar su plan nunca requiere la información de un solo prestatario.</p></details>
+<details class="faq-item"><summary>¿Cuánto tiempo toma?</summary><p>Rápido, y por escrito en cada paso. La confirmación de su envío es instantánea — aparece en pantalla en el momento en que termina, y confirmamos la recepción por correo electrónico. Un Especialista en Verificación de Clientes revisa su formulario dentro de las 24 a 48 horas, y su plan terminado se entrega dentro de las 24 a 48 horas posteriores al envío. Si la revisión revela algo que necesita aclaración, le escribimos dentro de ese mismo plazo, y el reloj de entrega se reanuda cuando usted responda. Su parte es el cuestionario (unos 30 minutos) y firmar la página de adopción del plan cuando llegue.</p></details>
+<details class="faq-item"><summary>¿Cuánto cuesta, todo incluido?</summary><p>Un precio fijo, y el mismo por escrito en todas partes: el Core Build se cotiza según cuántas personas tienen acceso a la información de los prestatarios — un precio fijo para 1–3 personas cubiertas, otro para 4–10, otro para 11–25, y una cotización personalizada por encima de 25 o para empresas con varias sucursales. Eso incluye la revisión interna de verificación, la evaluación de riesgos, el plan a la medida, el plan de respuesta a incidentes, el paquete de capacitación y la carpeta de evidencias. Su precio exacto se establece en su contrato antes de que comience el trabajo. Sin facturación por horas y sin complementos sorpresa; todo lo opcional lo elige usted, en el contrato, antes de que comience el trabajo.</p></details>
+<details class="faq-item"><summary>¿Por qué no una plantilla de $39?</summary><p>Una plantilla es un documento escrito para una empresa hipotética; el trabajo de adaptarla a sus programas, dispositivos, proveedores y prácticas reales — la evaluación de riesgos, los inventarios, la verificación — sigue siendo enteramente suyo, y eso es la mayor parte del trabajo. Lo que vendemos es el producto terminado: elaborado a partir de sus respuestas, con los elementos no verificados enumerados honestamente como brechas en lugar de redactados como hechos, y cada respuesta revisada por un Especialista en Verificación de Clientes antes de elaborar el plan, para que usted firme algo verdadero. Si de verdad va a terminar una plantilla usted mismo, es una opción justa; si va a quedar sin terminar, no es un plan.</p></details>
+<details class="faq-item"><summary>Ya tengo una persona de TI — ¿esto no es trabajo suyo?</summary><p>Su persona de TI administra su tecnología; esto es la capa de documentación que normalmente no produce: la evaluación de riesgos escrita, el registro de proveedores con las cláusulas de los contratos revisadas, el informe anual del Qualified Individual, el plan de incidentes con sus plazos de notificación. La Safeguards Rule exige un programa escrito bajo un QI nombrado — un documento, no un ajuste de un dispositivo. En realidad, su persona de TI facilita nuestro paso de verificación: varias respuestas describen los ajustes que esa persona administra. Nosotros documentamos lo que hace; no la reemplazamos.</p></details>
+<details class="faq-item"><summary>¿Qué pasa si sufro una filtración de todos modos?</summary><p>Primero, honestidad: ningún plan previene todas las filtraciones, y quien garantice eso está falseando el producto. Lo que el plan le da es la respuesta, lista antes de que la necesite: una tarjeta de contactos (abogado, aseguradora, banco, regulador estatal de licencias), una tarjeta rápida para la primera hora, y los plazos de notificación detallados — a su regulador estatal de licencias sin demora, según las condiciones de su licencia; a la FTC dentro de 30 días si el evento involucra la información sin cifrar de 500 o más consumidores; las notificaciones de sus estados según la matriz elaborada para los estados de sus prestatarios; y a sus compradores de préstamos o socios de líneas de almacén (warehouse) donde sus contratos exijan aviso. Después de un incidente, a las empresas se les juzga por lo que pueden mostrar: su programa, su evidencia y su respuesta. El plan es exactamente ese registro.</p></details>
+<details class="faq-item"><summary>¿Quién es mi Qualified Individual?</summary><p>Usted — recomendamos que el propietario mantenga la designación, y el plan está elaborado para apoyar al propietario en ella: el documento de designación, el informe anual del QI para aprobar, y el ritmo de capacitación y revisión. Nosotros nunca actuamos como el Qualified Individual de una empresa; esa responsabilidad tiene que vivir dentro de la empresa, y nuestro trabajo es hacerla manejable.</p></details>
+<details class="faq-item"><summary>¿Qué sucede en la revisión anual?</summary><p>Su plan es suyo para mantenerlo al día — la Safeguards Rule espera que el programa se revise al menos una vez al año, y ese deber recae en su empresa y en su Qualified Individual. Si usted está en el Safeguards Year, ha tenido todo el año un informe trimestral, en lenguaje sencillo, sobre amenazas y regulación archivado en su carpeta de evidencias, así que sabe qué cambió alrededor de su empresa. Y cuando su empresa o las reglas cambien lo suficiente como para que el plan en sí lo necesite, una actualización o reconstrucción es un nuevo Core Build — para que lo que entregue a un examinador de licencias o a un comprador de préstamos esté vigente.</p></details>
+<details class="faq-item"><summary>¿Esto es asesoría legal?</summary><p>No. No somos un despacho de abogados, y este servicio es documentación y apoyo administrativo: elaboramos su plan escrito a partir de sus respuestas y de los requisitos publicados — la propia Safeguards Rule y la guía publicada por la FTC. No lo representamos ante ningún regulador ni agencia, y no hacemos determinaciones de cumplimiento para sus situaciones específicas. Las preguntas que requieren un criterio legal van a su abogado; la mayoría de los abogados prefiere revisar un plan terminado y fundamentado que redactar uno desde una página en blanco, y cada plan que entregamos incluye una página de Base y Fuentes (Basis &amp; Sources) para facilitar esa revisión.</p></details>
+<details class="faq-item"><summary>¿En qué se basa mi plan?</summary><p>En la propia FTC Safeguards Rule — 16 CFR Part 314 — la misma regla, los mismos párrafos, con los que trabaja su examinador de licencias. Cada plan se entrega con una página de Base y Fuentes (Basis &amp; Sources): cada parte de su plan vinculada al párrafo de la regla al que responde, las fuentes primarias enumeradas con enlaces, y la fecha en que las citas se verificaron por última vez contra el eCFR. Usted, su consultor de cumplimiento o su abogado pueden comprobar cualquier línea contra la fuente — esa transparencia es deliberada.</p></details>
+<details class="faq-item"><summary>¿Cómo firmo?</summary><p>No en un sitio web — por diseño. Y fíjese en qué lleva la firma: su formulario de ingreso no lleva firma — son solo sus respuestas. La firma va en el plan, donde usted lo adopta como el Qualified Individual de su empresa. La última página del plan es una página de adopción/firma: línea de firma, nombre en letra de imprenta, cargo, empresa y fecha, bajo una breve declaración de adopción — que usted adopta el plan como QI y que sus afirmaciones fácticas son verdaderas según fueron revisadas contra las respuestas que usted envió. Usted firma de una de dos maneras: (a) imprima la página, fírmela y devuelva un escaneo o una foto clara tomada con el teléfono; o (b) firme el PDF con cualquier herramienta de firma electrónica que su empresa ya use y devuelva el PDF firmado. La copia firmada se archiva en el paquete de su empresa y en su carpeta de evidencias, de modo que la versión firmada es la versión oficial. El contrato se firma de la misma manera — usted lo firma antes de que comience cualquier trabajo.</p></details>
+<details class="faq-item"><summary>¿Esto está elaborado conforme a la regla vigente?</summary><p>Sí. La FTC Safeguards Rule (16 CFR Part 314) fue enmendada por última vez el 13 de noviembre de 2023 — esa enmienda agregó el requisito de notificar a la FTC dentro de 30 días ciertas filtraciones que involucren a 500 o más consumidores, con vigencia a partir del 13 de mayo de 2024. Cada plan de VeriWISP se elabora conforme a la regla tal como está hoy, y volvemos a comprobar la regla en un calendario permanente para que su plan nunca se base en una versión antigua. Usted puede leer la regla completa por sí mismo — el enlace está en la parte superior de esta página.</p></details>
+<details class="faq-item"><summary>¿Qué pasa si las reglas cambian?</summary><p>Vigilamos las fuentes mensualmente — la Safeguards Rule en el eCFR, los anuncios de la FTC y del Federal Register, la guía de la CFPB para los mercados hipotecarios, y las leyes estatales de la matriz de notificaciones de su plan — con una reverificación profunda cada enero. Si un cambio afecta a empresas como la suya, los clientes del Safeguards Year se enteran en el informe trimestral — en lenguaje sencillo, archivado en la carpeta de evidencias. Actualizar el plan en sí es una actualización o reconstrucción, un nuevo Core Build, nunca una edición silenciosa: su plan firmado nunca se cambia a sus espaldas, y su paquete conserva cada versión.</p></details>
+<details class="faq-item"><summary>¿Qué pasa si algo en mis respuestas necesita aclaración?</summary><p>Entonces le escribimos por correo electrónico — dentro de las 24 a 48 horas posteriores a su envío — con las preguntas específicas, en lenguaje sencillo. Nada se adivina ni se completa por usted: el elemento queda fuera del plan, o va a la lista de brechas, hasta que usted responda. Cuando usted responda, el reloj de entrega se reanuda y su plan llega dentro del tiempo restante. Si no recibimos respuesta, enviaremos un recordatorio; sus respuestas quedan archivadas exactamente como las envió, y el trabajo se retoma cuando usted responda.</p></details>
+</section>
+</main>
+<footer>
+  <span class="badge">MVP Forge LLC</span> · VeriWISP · Cuestionario de ingreso para corredores hipotecarios · Sus respuestas se guardan automáticamente solo en este navegador; borrarlas es su decisión, arriba y en la confirmación.
+</footer>
+
+<script>
+"use strict";
+const SCHEMA = {"questions": [{"drives": ["Plan title and \u00a71.1 firm name", "\u00a72 profile: legal name / trade name", "QI annual report header", "Gap list header", "Operator client directory: main contact, phone, optional reminder email (operator file only; never printed in the plan)"], "key": "firm", "n": 1, "prompt": "Nombre legal de la empresa y cualquier nombre comercial (DBA)", "required": true, "rules": ["R-FILL-BASICS"], "section": "1. Su empresa", "subfields": [{"key": "firm.legal_name", "required": true, "type": "text"}, {"key": "firm.dba", "required": false, "type": "text"}, {"key": "firm.contact_name", "required": true, "type": "text"}, {"key": "firm.contact_phone", "required": true, "type": "text"}, {"key": "firm.contact_email", "required": true, "type": "text"}], "type": "object"}, {"drives": ["\u00a72 profile: principal office"], "key": "firm.address", "n": 2, "prompt": "Direcci\u00f3n de la oficina principal", "required": true, "rules": ["R-FILL-BASICS"], "section": "1. Su empresa", "type": "text"}, {"choices": ["Home", "Office", "Both", "Other"], "drives": ["\u00a71.3 scope locations sentence", "\u00a72 profile: other work locations (or 'None')", "Appendix B location column source", "Remote/home-working clauses when non-empty"], "key": "firm.other_locations", "n": 3, "other_text": true, "other_text_key": "firm.other_locations_detail", "prompt": "\u00bfUsted o su personal trabajan desde casa, desde una oficina o desde otros lugares? Marque todo lo que aplique", "required": true, "rules": ["R-LOCATIONS", "R-CONTRADICT-REMOTE"], "section": "1. Su empresa", "type": "multi_choice"}, {"drives": ["\u00a72 profile context (operator file only; not asserted in plan body)"], "key": "firm.years_operating", "n": 4, "prompt": "\u00bfCu\u00e1nto tiempo lleva la empresa operando como corredor hipotecario?", "required": false, "rules": [], "section": "1. Su empresa", "type": "text"}, {"drives": ["\u00a72 profile: consumer count and 16 CFR 314.6 position line", "All four Small-firm position notes (kept for <5,000; replaced with firm-position notes at 5,000+)", "\u00a77.2 (d)(2) block: completed at 5,000+, marked not applicable below", "\u00a712 annual report framing"], "key": "firm.consumers_maintained", "n": 5, "prompt": "\u00bfAproximadamente la informaci\u00f3n de cu\u00e1ntos consumidores mantiene en total (prestatarios actuales m\u00e1s antiguos prestatarios cuyos expedientes a\u00fan conserva)?", "required": true, "rules": ["R-SMALLFIRM"], "section": "1. Su empresa", "type": "number"}, {"choices": "US state codes (2-letter)", "drives": ["\u00a78 incident-response state list", "\u00a714 state-law overlays (researched overlays inserted for TN/MA/NY/CA)", "Gap list: per-client completion item for every client state without a researched overlay \u2014 that state's law is never invented"], "key": "firm.client_states", "n": 6, "prompt": "\u00bfEn qu\u00e9 estados viven sus prestatarios? (Solo nombres de estados)", "required": true, "rules": ["R-STATES"], "section": "1. Su empresa", "type": "multi_choice"}, {"drives": ["Staff count and size tier (1\u20133 / 4\u201310 / 11+) used across the plan", "Appendix A access matrix rows", "\u00a72 profile staff line", "Seasonal-staff clauses when any role is seasonal/temporary", "Gap flag when tier is 11+ (outside the standard priced tiers \u2014 confirm engagement scope)"], "key": "people.staff", "n": 7, "prompt": "Enumere a todas las personas que tienen acceso a la informaci\u00f3n de los prestatarios \u2014 propietario, oficiales de pr\u00e9stamos, procesadores, asistentes, contratistas \u2014 indicando solo su funci\u00f3n", "required": true, "rules": ["R-STAFF", "R-TIER"], "section": "2. Personas", "subfields": [{"key": "name", "type": "text"}, {"key": "role", "type": "text"}], "type": "list_object"}, {"drives": ["Plan header QI line", "\u00a73.1 designation", "\u00a716 adoption block", "QI annual report From line"], "key": "people.qi", "n": 8, "prompt": "\u00bfQui\u00e9n ser\u00e1 el Qualified Individual? (Recomendamos al propietario. Nombre y cargo)", "required": true, "rules": ["R-FILL-BASICS"], "section": "2. Personas", "subfields": [{"key": "people.qi_name", "required": true, "type": "text"}, {"key": "people.qi_title", "required": true, "type": "text"}], "type": "object"}, {"drives": ["\u00a73.4 succession clause (named interim QI; day threshold defaults to 3 business days if not supplied)"], "key": "people.qi_backup", "n": 9, "prompt": "\u00bfQui\u00e9n m\u00e1s deber\u00eda dirigir y supervisar el programa de seguridad si el QI no est\u00e1 disponible?", "required": true, "rules": ["R-QI-SUCCESSION"], "section": "2. Personas", "subfields": [{"key": "people.qi_backup", "required": true, "type": "text"}, {"key": "people.qi_unavailable_days", "required": false, "type": "number"}], "type": "object"}, {"drives": ["\u00a76.1 physical access clause (named key/code holders, or cleaning-only-when-present wording)", "Risk register: physical access row when outsiders hold keys"], "key": "people.outside_access", "n": 10, "prompt": "\u00bfAlguien ajeno a la empresa (familiares, el arrendador, un servicio de limpieza) tiene llaves o c\u00f3digos de acceso a la oficina?", "required": true, "rules": ["R-PHYSICAL-ACCESS"], "section": "2. Personas", "subfields": [{"key": "people.outsiders_have_access", "required": true, "type": "yes_no"}, {"key": "people.outside_access_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a76.1 access-removal sentence (same-day stated only when answered yes)", "Gap list: access not removed same-day (or unknown) is a GAP \u2014 leaver access is an (e)/(c)(1) exposure, acute with seasonal staff"], "key": "people.access_removal", "n": 11, "prompt": "Cuando alguien se va, \u00bfc\u00f3mo se le retira el acceso actualmente y con qu\u00e9 rapidez?", "required": true, "rules": ["R-ACCESS-REMOVAL"], "section": "2. Personas", "subfields": [{"key": "people.access_removal_same_day", "required": true, "type": "yes_no_unknown"}, {"key": "people.access_removal_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["Appendix B hardware inventory rows", "\u00a76.2 encryption table device row", "Risk register: lost/stolen device row when laptops or portable devices exist"], "key": "devices.inventory", "n": 12, "prompt": "Enumere cada computadora, port\u00e1til, tableta y tel\u00e9fono que se usa para el trabajo de la empresa: tipo, qui\u00e9n lo usa y d\u00f3nde se guarda", "required": true, "rules": ["R-DEVICES"], "section": "3. Dispositivos", "subfields": [{"key": "description", "type": "text"}, {"key": "used_by", "type": "text"}, {"key": "location", "type": "text"}, {"key": "info_stored", "required": false, "type": "text"}, {"key": "asset_tag", "required": false, "type": "text"}], "type": "list_object"}, {"drives": ["Shared/personal-device clause in \u00a76.1\u20136.2 and Appendix B note when used", "Gap list CONFIRM: personal-device encryption/management status must be evidenced before any control is asserted for those devices"], "key": "devices.personal", "n": 13, "prompt": "\u00bfSe usa un tel\u00e9fono celular o una computadora personal para el trabajo de la empresa?", "required": true, "rules": ["R-PERSONAL-DEVICES"], "section": "3. Dispositivos", "subfields": [{"choices": ["cell_phone", "computer", "both", "no"], "key": "devices.personal_used", "required": true, "type": "choice"}, {"key": "devices.personal_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a76.2 encryption table device row (product wording from detail)", "Overall answer \u2014 the firm chooses ONE of five: 'all_on' = encryption on for all devices that hold firm data (attested in the plan); 'some_off' = GAP (an unencrypted device holding customer information, 314.4(c)(3)); 'some_unknown', 'all_unknown' and 'unknown' (don't know) = CONFIRM \u2014 encryption is never asserted from an unknown. Older stored answers from the yes/no/don't-know form (true / false / 'unknown') normalize onto the same branches."], "key": "devices.encryption", "n": 14, "prompt": "\u00bfEst\u00e1 activado el cifrado completo de disco en todas las computadoras y dispositivos que contienen datos de la empresa?", "required": true, "rules": ["R-ENCRYPTION"], "section": "3. Dispositivos", "subfields": [{"key": "devices.encryption_per_device", "required": true, "subfields": [{"key": "device", "type": "text"}, {"choices": ["yes", "no", "unknown"], "key": "status", "type": "choice"}], "type": "row_list", "label_note": "Responda por cada dispositivo a continuaci\u00f3n (BitLocker / FileVault)."}, {"choices": ["all_on", "some_off", "some_unknown", "all_unknown", "unknown"], "display": "radios", "key": "devices.encryption_status", "required": true, "type": "choice"}, {"key": "devices.encryption_detail", "required": false, "type": "text"}], "type": "object", "help": "El cifrado completo de disco codifica todo lo que est\u00e1 guardado en una computadora o dispositivo, de modo que solo puede leerse cuando el dispositivo se desbloquea con su contrase\u00f1a o clave. Si una port\u00e1til o un tel\u00e9fono se pierde o es robado, el cifrado es lo que mantiene la informaci\u00f3n de los clientes ilegible para quien lo encuentre. En Windows se llama BitLocker; en una Mac, FileVault."}, {"drives": ["\u00a76.2 Security Six baseline sentence", "\u00a77.1 testing list (scan-report reviews only when AV present)", "Gap list: AV absent or unknown = GAP/CONFIRM"], "key": "devices.antivirus", "n": 15, "prompt": "\u00bfTiene cada dispositivo antivirus/antimalware con actualizaciones autom\u00e1ticas? \u00bfQu\u00e9 producto?", "required": true, "rules": ["R-ANTIVIRUS"], "section": "3. Dispositivos", "subfields": [{"key": "devices.antivirus_present", "required": true, "type": "yes_no_unknown"}, {"key": "devices.antivirus_product", "required": false, "type": "text"}, {"key": "devices.antivirus_auto_update", "required": false, "type": "yes_no_unknown"}], "type": "object"}, {"drives": ["\u00a76 safeguards wording on patching", "Gap list: not automatic or unknown = GAP/CONFIRM"], "key": "devices.auto_updates", "n": 16, "prompt": "\u00bfEst\u00e1n configurados los sistemas operativos y los programas para actualizarse autom\u00e1ticamente?", "required": true, "rules": ["R-AUTO-UPDATES"], "section": "3. Dispositivos", "type": "yes_no_unknown"}, {"drives": ["\u00a76.5 disposal clause (media sanitization stated only when wiped = yes)", "Gap list: devices kept unwiped or unknown = GAP (314.4(c)(6)) \u2014 disposal specifics are a named competitor miss"], "key": "devices.old_device_disposal", "n": 17, "prompt": "\u00bfQu\u00e9 sucede con los dispositivos viejos cuando se reemplazan? \u00bfSe borran primero?", "required": true, "rules": ["R-DISPOSAL-DEVICES"], "section": "3. Dispositivos", "subfields": [{"key": "devices.wiped_before_disposal", "required": true, "type": "yes_no_unknown"}, {"key": "devices.old_device_disposal_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a72 profile LOS line (named product + deployment \u2014 never 'industry-standard software')", "Appendix C systems map row", "Appendix F vendor row (vendor company resolved from the mortgage software profile; generic fallback when unlisted)", "Risk register vendor-breach asset names"], "key": "software.los", "n": 18, "prompt": "Sistema de originaci\u00f3n de pr\u00e9stamos (LOS): nombre, y si es en la nube o de escritorio", "required": true, "rules": ["R-SOFTWARE-PROFILE"], "section": "4. Programas y cuentas", "subfields": [{"key": "software.los_name", "required": true, "type": "text"}, {"choices": ["cloud", "desktop", "hosted", "unknown"], "key": "software.los_deployment", "required": true, "type": "choice"}], "type": "object"}, {"drives": ["\u00a72 profile portal line (or 'None')", "\u00a76.1 customer-access sentence (portal named, or sentence omitted when none)", "Appendix C/F rows when present", "Gap list: no portal while email is a document channel = GAP (portal-only rule cannot be met)"], "key": "software.portal", "n": 19, "prompt": "Portal del prestatario, si lo hay (nombre)", "required": true, "rules": ["R-PORTAL"], "section": "4. Programas y cuentas", "type": "text_none"}, {"drives": ["Appendix C row", "Encryption table email row", "MFA register email row label", "Risk register phishing asset name"], "key": "software.email_provider", "n": 20, "prompt": "Proveedor de correo electr\u00f3nico (por ejemplo, Google Workspace, Microsoft 365, otro)", "required": true, "rules": ["R-SOFTWARE-PROFILE"], "section": "4. Programas y cuentas", "type": "text"}, {"drives": ["Appendix C/F rows when present", "\u00a76.7 logging systems list", "MFA register cloud-storage row when present"], "key": "software.cloud_storage", "n": 21, "prompt": "Almacenamiento en la nube, si lo hay (nombre)", "required": true, "rules": ["R-SOFTWARE-PROFILE"], "section": "4. Programas y cuentas", "type": "text_none"}, {"drives": ["Appendix C/F rows when present"], "key": "software.esignature", "n": 22, "prompt": "Servicio de firma electr\u00f3nica, si lo hay", "required": false, "rules": ["R-SOFTWARE-PROFILE"], "section": "4. Programas y cuentas", "type": "text_none"}, {"drives": ["\u00a76.1 shared-accounts sentence (prohibition stated as confirmed only when no sharing is reported; reported sharing = GAP and the plan states the exception honestly)", "MFA register password-manager row when present", "Gap list CONFIRM when unanswered"], "key": "software.passwords", "n": 23, "prompt": "Gestor de contrase\u00f1as, si lo hay (nombre) \u2014 y si el personal comparte contrase\u00f1as, \u00bfc\u00f3mo?", "required": false, "rules": ["R-PASSWORDS"], "section": "4. Programas y cuentas", "subfields": [{"key": "software.password_manager", "required": false, "type": "text_none"}, {"key": "software.password_sharing_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["Appendix C systems map row", "Appendix F vendor row when named"], "key": "software.crm", "n": 24, "prompt": "Sistema CRM o de gesti\u00f3n de clientes potenciales que contenga datos de contacto de prestatarios, si lo hay", "required": false, "rules": ["R-SOFTWARE-PROFILE"], "section": "4. Programas y cuentas", "type": "text_none"}, {"drives": ["\u00a76.3 secure-development clause: 'does not develop' variant vs. described-development variant (314.4(c)(4))"], "key": "software.custom_software", "n": 25, "prompt": "\u00bfDesarrolla o usa alg\u00fan programa personalizado o interno que maneje informaci\u00f3n de clientes?", "required": true, "rules": ["R-CUSTOM-SOFTWARE"], "section": "4. Programas y cuentas", "subfields": [{"key": "software.custom_software_used", "required": true, "type": "yes_no"}, {"key": "software.custom_software_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["Appendix D MFA register rows (only systems marked 'on' are entered as enrolled)", "\u00a76.4 exceptions paragraph: any system 'off' is written as NOT enabled with a cross-reference to the gap list \u2014 never as an approved exception and never as fact", "Gap list: each 'off' = GAP (314.4(c)(5)); each 'unknown' = CONFIRM; pending enrollments = dated follow-up GAP"], "key": "mfa", "n": 26, "prompt": "Autenticaci\u00f3n multifactor: para cada uno \u2014 correo electr\u00f3nico / sistema de originaci\u00f3n de pr\u00e9stamos / portal del prestatario / banca / almacenamiento en la nube / acceso remoto / gestor de contrase\u00f1as \u2014 Activada / Desactivada / No lo s\u00e9", "required": true, "rules": ["R-MFA"], "section": "4. Programas y cuentas", "subfields": [{"choices": ["on", "off", "unknown"], "key": "mfa.status", "required": true, "systems": ["email", "los", "portal", "banking", "cloud_storage", "remote_access", "password_manager"], "type": "per_system_choice"}, {"key": "mfa.methods", "required": false, "type": "text"}, {"key": "mfa.pending_enrollments", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a76.10 paper/intake wording", "Appendix H rule 3 consistency (portal rule)", "Risk register: email/text channel rows", "Gap list: client documents arriving by ordinary email or text photos = GAP (this is where plans usually break)"], "key": "channels.intake", "n": 27, "prompt": "\u00bfC\u00f3mo le env\u00edan hoy los prestatarios sus documentos? (Portal, correo electr\u00f3nico, entrega en papel, en persona, mensajes de texto/fotos)", "required": true, "rules": ["R-CHANNELS"], "section": "4. Programas y cuentas", "subfields": [{"choices": ["portal", "email", "paper", "text_photos", "other"], "key": "channels.intake_channels", "required": true, "type": "multi_choice"}, {"key": "channels.intake_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a76.2 email row wording (sensitive attachments via portal only \u2014 stated only when delivery is portal-based)", "Gap list: sensitive documents sent by ordinary email = GAP"], "key": "channels.outbound_delivery", "n": 28, "prompt": "\u00bfC\u00f3mo env\u00eda usted a los prestatarios las divulgaciones, los documentos de cierre y otros documentos sensibles?", "required": true, "rules": ["R-CHANNELS"], "section": "4. Programas y cuentas", "type": "text"}, {"drives": ["\u00a76.9 network sentence (each element stated only as answered)", "Gap list: default admin password, WEP/open Wi-Fi = GAP; unknown values = CONFIRM; guest separation unverified = GAP (dated re-verification)"], "key": "network", "n": 29, "prompt": "Internet y enrutador de la oficina: \u00bfqui\u00e9n lo configur\u00f3, se cambi\u00f3 la contrase\u00f1a de administrador que tra\u00eda de f\u00e1brica, la red Wi-Fi est\u00e1 cifrada (WPA2/WPA3), hay una red de invitados?", "required": true, "rules": ["R-NETWORK"], "section": "5. Red y acceso remoto", "subfields": [{"key": "network.setup_detail", "required": false, "type": "text"}, {"key": "network.admin_password_changed", "required": true, "type": "yes_no_unknown"}, {"choices": ["WPA3", "WPA2", "WEP", "open", "unknown"], "key": "network.wifi_encryption", "required": true, "type": "choice"}, {"key": "network.guest_network", "required": true, "type": "yes_no"}, {"key": "network.guest_separation_verified", "required": false, "type": "yes_no_unknown"}], "type": "object"}, {"drives": ["\u00a76.9 remote-access clause: not-used variant, VPN variant, or named-method variant", "Risk register: remote/after-hours access row when used", "Gap list: remote access without MFA (from Q26) = GAP"], "key": "remote", "n": 30, "prompt": "\u00bfAlguien accede a los sistemas de la empresa de forma remota? \u00bfC\u00f3mo (VPN \u2014 qu\u00e9 producto, escritorio remoto, solo la nube)?", "required": true, "rules": ["R-REMOTE", "R-CONTRADICT-REMOTE"], "section": "5. Red y acceso remoto", "subfields": [{"key": "remote.used", "required": true, "type": "yes_no"}, {"key": "remote.method", "required": false, "type": "text"}, {"key": "remote.who", "label": "Qui\u00e9n tiene acceso", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a76.9 public Wi-Fi sentence (stated only when yes)", "Gap list: no/unknown while remote access is used = GAP/CONFIRM"], "key": "remote.public_wifi_vpn", "n": 31, "prompt": "\u00bfSe usa una VPN al trabajar en una red Wi-Fi p\u00fablica?", "required": false, "rules": ["R-REMOTE"], "section": "5. Red y acceso remoto", "type": "yes_no_unknown"}, {"drives": ["\u00a76.1 physical storage wording", "\u00a76.10 paper clause (storage named from the answer)", "Gap list: paper storage not locked or unknown = GAP/CONFIRM (314.4(c)(1) physical safeguards)"], "key": "paper", "n": 32, "prompt": "\u00bfD\u00f3nde llegan, se trabajan y se guardan los documentos de clientes en papel? \u00bfLos gabinetes o cuartos de almacenamiento est\u00e1n bajo llave?", "required": true, "rules": ["R-PAPER"], "section": "6. Documentos en papel", "subfields": [{"key": "paper.storage_detail", "required": true, "type": "text"}, {"key": "paper.storage_locked", "required": true, "type": "yes_no_unknown"}], "type": "object"}, {"drives": ["\u00a76.5 paper disposal sentence (cross-cut / contracted service named)", "Gap list: strip-cut = GAP (below the cross-cut standard the plan states); unknown = CONFIRM"], "key": "paper.destruction", "n": 33, "prompt": "\u00bfC\u00f3mo se destruyen los registros en papel? (Tipo de trituradora, o un servicio de trituraci\u00f3n \u2014 indique su nombre)", "required": true, "rules": ["R-PAPER"], "section": "6. Documentos en papel", "subfields": [{"choices": ["cross_cut", "strip_cut", "service", "cross_cut_and_service", "unknown"], "key": "paper.shred_type", "required": true, "type": "choice"}, {"key": "paper.shredding_service", "required": false, "type": "text_none"}, {"key": "paper.destruction_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a76.10 removal clause: never-leave variant vs. controlled-removal variant written from the stated rules"], "key": "paper.leaves_office", "n": 34, "prompt": "\u00bfLos expedientes en papel salen alguna vez de la oficina? \u00bfBajo qu\u00e9 reglas?", "required": true, "rules": ["R-PAPER"], "section": "6. Documentos en papel", "subfields": [{"key": "paper.files_leave_office", "required": true, "type": "yes_no"}, {"key": "paper.leaves_office_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a76.8 backups clause (service and schedule named)", "\u00a76.2 encryption table backup row", "Gap list: backup encryption no/unknown = GAP/CONFIRM (314.4(c)(3))"], "key": "backups", "n": 35, "prompt": "\u00bfQu\u00e9 se respalda, en qu\u00e9 servicio o dispositivo, con qu\u00e9 frecuencia, y la copia de seguridad est\u00e1 cifrada?", "required": true, "rules": ["R-BACKUPS"], "section": "7. Copias de seguridad", "subfields": [{"key": "backups.service", "required": true, "type": "text"}, {"key": "backups.scope_frequency", "required": false, "type": "text"}, {"key": "backups.encrypted", "required": true, "type": "yes_no_unknown"}], "type": "object"}, {"drives": ["\u00a76.8 last-test sentence (date/result stated only when tested)", "\u00a77.1 testing list", "Gap list: never tested = GAP \u2014 an untested backup is not evidence of a control"], "key": "backups.restore_test", "n": 36, "prompt": "\u00bfHa probado alguna vez restaurar desde la copia de seguridad? \u00bfCu\u00e1ndo, y funcion\u00f3?", "required": true, "rules": ["R-BACKUPS"], "section": "7. Copias de seguridad", "subfields": [{"key": "backups.restore_tested", "required": true, "type": "yes_no"}, {"key": "backups.restore_test_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["Appendix F vendor register rows (merged with software-derived vendors from Q18\u2013Q24, Q33, Q48; duplicates collapsed)", "\u00a710 provider list sentence"], "key": "vendors.list", "n": 37, "prompt": "Enumere todas las empresas externas que pueden acceder a la informaci\u00f3n de sus prestatarios o almacenarla", "required": true, "rules": ["R-VENDORS"], "section": "8. Proveedores y contratos", "subfields": [{"key": "name", "type": "text"}, {"key": "service", "type": "text"}, {"key": "info_access", "required": false, "type": "text"}, {"choices": ["yes", "no", "unknown"], "key": "clause_status", "required": false, "type": "choice"}, {"key": "clause_location", "required": false, "type": "text"}, {"key": "evidence_reviewed", "required": false, "type": "text"}], "type": "list_object"}, {"answered_within": "vendors.list[].clause_status", "drives": ["Appendix F clause column", "Gap list: clause 'no' = GAP (314.4(f)(2) requires safeguards by contract); 'unknown' = CONFIRM with a check date \u2014 the contract-clause check is a named competitor miss"], "key": "vendors.contract_clauses", "n": 38, "prompt": "Para cada proveedor: \u00bftiene un contrato escrito o t\u00e9rminos de servicio, y dicen algo sobre la protecci\u00f3n de sus datos?", "required": true, "rules": ["R-VENDORS"], "section": "8. Proveedores y contratos", "type": "per_vendor"}, {"drives": ["Operator file \u2014 in-house review item (a bought template triggers the deficiency-review follow-up by email); not asserted in the plan body"], "key": "history.existing_wisp", "n": 39, "prompt": "\u00bfTiene hoy un plan de seguridad escrito? (Ninguno / una plantilla que compr\u00e9 / uno que escrib\u00ed yo / otro)", "required": true, "rules": [], "section": "9. Salvaguardas e historial", "subfields": [{"choices": ["none", "template", "self_written", "other"], "key": "history.existing_wisp_status", "required": true, "type": "choice"}, {"key": "history.existing_wisp_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["\u00a79.1 training wording (past sessions described only when done, with records status)", "Gap list: no training, or training without attendance records = GAP (314.4(e)(1) \u2014 training asserted but not recorded is a named competitor miss)"], "key": "history.training", "n": 40, "prompt": "\u00bfLa empresa ha realizado capacitaci\u00f3n de seguridad para el personal? \u00bfCu\u00e1ndo, y existe un registro de qui\u00e9n asisti\u00f3?", "required": true, "rules": ["R-TRAINING"], "section": "9. Salvaguardas e historial", "subfields": [{"key": "history.training_done", "required": true, "type": "yes_no"}, {"key": "history.training_detail", "required": false, "type": "text"}, {"key": "history.training_records", "required": false, "type": "yes_no_unknown"}], "type": "object"}, {"drives": ["Risk register: incident-history-informed likelihood for the matching risk row", "QI annual report: security events section (stated factually)", "Gap list CONFIRM: incident described without a recorded response review = follow-up for the in-house review"], "key": "history.prior_incidents", "n": 41, "prompt": "\u00bfLa empresa ha tenido alguna vez un incidente de seguridad? Descr\u00edbalo brevemente \u2014 solo los hechos del incidente, sin nombres de clientes", "required": true, "rules": ["R-INCIDENTS"], "section": "9. Salvaguardas e historial", "subfields": [{"key": "history.prior_incident", "required": true, "type": "yes_no"}, {"key": "history.prior_incident_detail", "required": false, "type": "text"}], "type": "object"}, {"drives": ["Incident Response Plan contact card (companion document)", "Gap list CONFIRM when absent \u2014 the IR plan's insurer clock cannot be worked without it"], "key": "contacts.insurance", "n": 42, "prompt": "\u00bfTiene seguro de responsabilidad cibern\u00e9tica o de E&O? Si es as\u00ed, \u00bfqui\u00e9n es la aseguradora?", "required": false, "rules": ["R-CONTACTS"], "section": "9. Salvaguardas e historial", "type": "object", "subfields": [{"key": "contacts.has_insurance", "required": true, "type": "yes_no"}, {"key": "contacts.insurer", "required": false, "type": "text"}]}, {"drives": ["Incident Response Plan contact card", "MFA register banking row label", "Gap list CONFIRM when absent"], "key": "contacts.bank_contact", "n": 43, "prompt": "\u00bfTiene un contacto en su banco para una llamada por fraude o incidente? Si es as\u00ed, nombre del banco y tel\u00e9fono de la sucursal.", "required": false, "rules": ["R-CONTACTS"], "section": "9. Salvaguardas e historial", "type": "object", "subfields": [{"key": "contacts.has_bank_contact", "required": true, "type": "yes_no"}, {"key": "contacts.bank", "required": false, "type": "text"}]}, {"drives": ["Incident Response Plan contact card (attorney is call #1 on the quick card)", "Gap list CONFIRM when absent"], "key": "contacts.attorney_contact", "n": 44, "prompt": "\u00bfTiene un abogado al que recurra la empresa? Si es as\u00ed, nombre/despacho.", "required": false, "rules": ["R-CONTACTS"], "section": "9. Salvaguardas e historial", "type": "object", "subfields": [{"key": "contacts.has_attorney", "required": true, "type": "yes_no"}, {"key": "contacts.attorney", "required": false, "type": "text"}]}, {"drives": ["Appendix E retention schedule periods (per-class rows built from the stated periods and the tax-record reconciliation note)", "\u00a76.5 review sentence"], "key": "retention.periods", "n": 45, "prompt": "\u00bfCu\u00e1nto tiempo conserva los expedientes de los prestatarios despu\u00e9s de que un pr\u00e9stamo se cierra, o despu\u00e9s de que una solicitud se retira o se deniega?", "required": true, "rules": ["R-RETENTION"], "section": "10. Retenci\u00f3n de documentos", "type": "text"}, {"drives": ["Gap list: habit-only = GAP \u2014 Appendix E becomes the firm's first written rule at adoption (314.4(c)(6) reconciliation is a named competitor miss)"], "key": "retention.written_rule", "n": 46, "prompt": "\u00bfExiste hoy una regla escrita de retenci\u00f3n, o es solo costumbre?", "required": true, "rules": ["R-RETENTION"], "section": "10. Retenci\u00f3n de documentos", "type": "yes_no"}, {"drives": ["\u00a76.5 disposal responsibility wording", "Appendix E disposal-method column"], "key": "retention.decision", "n": 47, "prompt": "\u00bfQui\u00e9n decide cu\u00e1ndo se destruyen los expedientes viejos, y c\u00f3mo se hace?", "required": true, "rules": ["R-RETENTION"], "section": "10. Retenci\u00f3n de documentos", "subfields": [{"key": "retention.decision_maker", "required": false, "type": "text"}, {"key": "retention.disposal_method", "required": false, "type": "text"}], "type": "object"}, {"drives": ["In-house review item, verbatim \u2014 the operator reads this before drafting; flagged on the gap list as an operator REVIEW item so it is never silently merged or silently dropped"], "key": "firm.template_would_get_wrong", "n": 50, "prompt": "\u00bfHay algo sobre c\u00f3mo funciona su empresa que una plantilla interpretar\u00eda mal?", "required": false, "rules": ["R-REVIEW-FLAG"], "section": "12. Operaciones hipotecarias", "type": "text"}, {"n": 51, "key": "mortgage.licensing", "type": "object", "required": true, "section": "12. Operaciones hipotecarias", "rules": ["R-LICENSING"], "prompt": "Licencias estatales: el tipo de licencia de la empresa, los estados en los que tiene licencia, y si el NMLS ID de la empresa est\u00e1 registrado en los propios registros de la empresa (NO env\u00ede el NMLS ID en s\u00ed)", "drives": ["\u00a72 profile licensing lines", "IR plan regulator-notification framing (state licensing regulator, via NMLS/state portal)"], "subfields": [{"key": "mortgage.license_type", "required": true, "type": "text"}, {"key": "mortgage.licensed_states", "required": true, "type": "multi_choice", "choices": "US state codes (2-letter)"}, {"key": "mortgage.nmls_recorded", "required": true, "type": "yes_no"}]}, {"n": 52, "key": "mortgage.covered_people", "type": "number", "required": true, "section": "12. Operaciones hipotecarias", "rules": ["R-TIER"], "prompt": "\u00bfCu\u00e1ntas personas en total tienen acceso a la informaci\u00f3n de prestatarios/clientes \u2014 propietario, oficiales de pr\u00e9stamos, procesadores, asistentes, cualquier otra persona? (Este n\u00famero define el nivel del servicio: 1\u20133, 4\u201310, o personalizado si son m\u00e1s de 10.)", "drives": ["Build tier for the mortgage track (covered-people count, not headcount alone)", "Gap list REVIEW when the count differs from the Q7 access list"]}, {"n": 53, "key": "mortgage.remote_officers", "type": "object", "required": true, "section": "12. Operaciones hipotecarias", "rules": ["R-REMOTE-OFFICERS"], "prompt": "\u00bfAlg\u00fan oficial de pr\u00e9stamos o procesador trabaja de forma remota (desde casa u otro lugar fuera de la oficina)?", "drives": ["\u00a71.3 scope locations sentence", "Appendix A/B remote workstation rows", "Gap list REVIEW: every remote workstation must appear in the inventories"], "subfields": [{"key": "mortgage.remote_officers_any", "required": true, "type": "yes_no"}, {"key": "mortgage.remote_officers_detail", "required": false, "type": "text"}]}, {"n": 54, "key": "mortgage.eclosing", "type": "object", "required": false, "section": "12. Operaciones hipotecarias", "rules": [], "prompt": "\u00bfUsa cierre electr\u00f3nico (e-closing) o notarizaci\u00f3n remota en l\u00ednea (RON)? \u00bfQu\u00e9 plataforma?", "drives": ["Appendix C systems map row", "Appendix F vendor row when named"], "subfields": [{"key": "mortgage.eclosing_used", "required": false, "type": "yes_no"}, {"key": "mortgage.eclosing_platform", "required": false, "type": "text_none"}]}, {"n": 55, "key": "mortgage.key_vendors", "type": "object", "required": false, "section": "12. Operaciones hipotecarias", "rules": ["R-VENDORS"], "prompt": "Proveedores hipotecarios clave: proveedor de consultas de cr\u00e9dito, plataforma de aval\u00faos o AMC, proveedor de t\u00edtulos/cierre, y servicio de almacenamiento de documentos (solo nombres \u2014 nunca env\u00ede datos ni informes de prestatarios)", "drives": ["Appendix F vendor register rows (credit reporting, appraisal, title/closing, document storage)", "\u00a710 service-provider oversight"], "subfields": [{"key": "mortgage.credit_pull_provider", "required": false, "type": "text_none"}, {"key": "mortgage.appraisal_platform", "required": false, "type": "text_none"}, {"key": "mortgage.title_provider", "required": false, "type": "text_none"}, {"key": "mortgage.doc_storage", "required": false, "type": "text_none"}]}, {"n": 56, "key": "mortgage.file_storage", "type": "object", "required": true, "section": "12. Operaciones hipotecarias", "rules": [], "prompt": "\u00bfC\u00f3mo se almacenan los expedientes de los prestatarios en el d\u00eda a d\u00eda, y c\u00f3mo se comparten con prestamistas, compa\u00f1\u00edas de t\u00edtulos y otras partes?", "drives": ["\u00a72 profile borrower-file line", "\u00a75 inventory narrative", "Appendix C data-flow rows"], "subfields": [{"key": "mortgage.file_storage_detail", "required": true, "type": "text"}, {"key": "mortgage.file_sharing_detail", "required": false, "type": "text"}]}, {"n": 57, "key": "mortgage.exam", "type": "object", "required": false, "section": "12. Operaciones hipotecarias", "rules": ["R-EXAM"], "prompt": "Examen estatal de licencias m\u00e1s reciente: \u00bfcu\u00e1ndo fue, y plante\u00f3 alguna observaci\u00f3n sobre la seguridad de la informaci\u00f3n? (Solo fechas y resultado \u2014 no env\u00ede documentos del examen.)", "drives": ["\u00a72 profile examination line", "Gap list REVIEW when security findings were raised \u2014 the operator confirms they are reflected in the risk register"], "subfields": [{"key": "mortgage.last_exam_detail", "required": false, "type": "text"}, {"key": "mortgage.exam_security_findings", "required": false, "type": "yes_no_unknown"}]}, {"n": 58, "key": "mortgage.wire", "type": "object", "required": true, "section": "12. Operaciones hipotecarias", "rules": ["R-WIRE"], "prompt": "\u00bfLa empresa env\u00eda, recibe o confirma instrucciones de transferencia (wire) para los cierres? Si es as\u00ed, \u00bfc\u00f3mo se verifican las instrucciones modificadas antes de que se mueva el dinero?", "drives": ["Risk register: closing-wire-fraud row", "Gap list GAP when wires are handled with no documented call-back verification procedure"], "subfields": [{"key": "mortgage.wire_instructions", "required": true, "type": "yes_no"}, {"key": "mortgage.wire_verification_detail", "required": false, "type": "text"}]}, {"n": 59, "key": "mortgage.downtime", "type": "object", "required": false, "section": "12. Operaciones hipotecarias", "rules": [], "prompt": "Si su sistema de originaci\u00f3n de pr\u00e9stamos dejara de funcionar en medio de cierres programados, \u00bfcu\u00e1l es su alternativa?", "drives": ["\u00a78 / IR plan continuity note"], "subfields": [{"key": "mortgage.downtime_fallback", "required": false, "type": "text"}]}], "sections": ["1. Su empresa", "2. Personas", "3. Dispositivos", "4. Programas y cuentas", "5. Red y acceso remoto", "6. Documentos en papel", "7. Copias de seguridad", "8. Proveedores y contratos", "9. Salvaguardas e historial", "10. Retenci\u00f3n de documentos", "12. Operaciones hipotecarias"]};
+const STATES = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"];
+const AUTOSAVE_KEY = "wisp-intake-mortgage-autosave-v1";
+
+const CHOICE_LABELS = {
+  Home:"Casa", Office:"Oficina", Both:"Ambos", Other:"Otro",
+  cell_phone:"Teléfono celular", computer:"Computadora", both:"Ambos",
+  all_on:"Todo activado", some_off:"Algunos desactivados", some_unknown:"Algunos no se saben", all_unknown:"No se sabe ninguno",
+  cloud:"Nube", desktop:"Escritorio", hosted:"Alojado (tercero)", unknown:"No lo sé",
+  on:"Activada", off:"Desactivada", na:"No aplica",
+  portal:"Portal del prestatario", email:"Correo electrónico", paper:"Papel / en persona", text_photos:"Mensaje de texto / fotos", other:"Otro",
+  WPA3:"WPA3", WPA2:"WPA2", WEP:"WEP", open:"Abierta / ninguna",
+  cross_cut:"Trituradora de corte cruzado", strip_cut:"Trituradora de corte en tiras", service:"Servicio de trituración",
+  cross_cut_and_service:"Trituradora y servicio",
+  yes:"Sí", no:"No",
+  none:"Ninguno — no hay un WISP existente", template:"Compré una plantilla", self_written:"Escribimos el nuestro", other_label:"Otro"
+};
+const FIELD_LABELS = {
+  contact_name:"Nombre del contacto principal", contact_phone:"Teléfono del contacto principal",
+  contact_email:"Dirección de correo electrónico (opcional — para notificaciones recordatorias por correo)",
+  legal_name:"Nombre legal", dba:"DBA / nombre comercial (si lo hay)", qi_name:"Nombre", qi_title:"Cargo",
+  qi_backup:"Nombre (y cargo, si es diferente)", name:"Nombre", role:"Función", description:"Descripción",
+  used_by:"Usado por", location:"Ubicación", info_stored:"Información almacenada", asset_tag:"Activo / etiqueta",
+  service:"Servicio que presta", info_access:"A qué información de la empresa o de los clientes puede acceder",
+  clause_status:"¿El contrato incluye una cláusula de protección de datos / salvaguardas?",
+  clause_location:"Dónde (contrato, sección, anexo)", evidence_reviewed:"Evidencia de seguridad revisada, si la hay",
+  intake_channels:"Cómo le envían los clientes sus documentos", intake_detail:"Detalles (si marcó Otro, o algo inusual)",
+  other_locations_detail:"Otro lugar — descríbalo, por favor",
+  status:"Estado", methods:"Métodos utilizados (aplicación, código por mensaje de texto, llave…)", pending_enrollments:"¿Alguien aún no está inscrito?",
+  encryption_status:"Estado del cifrado", existing_wisp_status:"Estado", existing_wisp_detail:"Detalles",
+  has_insurance:"¿Tiene seguro de responsabilidad cibernética / E&O?", insurer:"Nombre de la aseguradora",
+  has_bank_contact:"¿Tiene un contacto en su banco para una llamada por fraude o incidente?", bank:"Nombre del banco y teléfono de la sucursal",
+  has_attorney:"¿Tiene un abogado al que recurra la empresa?", attorney:"Nombre del abogado / despacho",
+  qi_unavailable_days:"Días de ausencia antes de que intervenga el suplente", outsiders_have_access:"¿Alguien ajeno tiene llaves o códigos?",
+  outside_access_detail:"¿Quién y por qué?", access_removal_same_day:"¿Se retira el acceso el mismo día?", access_removal_detail:"¿Cómo y con qué rapidez?",
+  personal_used:"¿Qué se usa?", personal_detail:"Detalles", encryption_per_device:"Cifrado por dispositivo", device:"Dispositivo", encryption_detail:"Detalles",
+  antivirus_present:"¿Todos los dispositivos tienen antivirus?", antivirus_product:"Producto antivirus", antivirus_auto_update:"¿Se actualiza automáticamente?",
+  wiped_before_disposal:"¿Se borran antes de desecharlos?", old_device_disposal_detail:"¿Qué se hace con ellos?",
+  los_name:"Nombre del LOS", los_deployment:"¿Nube o escritorio?", password_manager:"Gestor de contraseñas", password_sharing_detail:"Si se comparten contraseñas, ¿cómo?",
+  custom_software_used:"¿Se usa?", custom_software_detail:"Descríbalo", setup_detail:"¿Quién lo configuró?",
+  admin_password_changed:"¿Se cambió la contraseña de administrador que traía de fábrica?", wifi_encryption:"Cifrado de la Wi-Fi",
+  guest_network:"¿Hay una red de invitados?", guest_separation_verified:"¿Se verificó que la red de invitados está separada?",
+  used:"¿Se utiliza acceso remoto?", method:"Método", storage_detail:"¿Dónde llegan, se trabajan y se guardan?", storage_locked:"¿Están bajo llave?",
+  shred_type:"Tipo de trituración", shredding_service:"Servicio de trituración", destruction_detail:"Detalles",
+  files_leave_office:"¿Salen expedientes de la oficina?", leaves_office_detail:"¿Bajo qué reglas?",
+  scope_frequency:"¿Qué se respalda y con qué frecuencia?", encrypted:"¿La copia está cifrada?",
+  restore_tested:"¿Se ha probado la restauración?", restore_test_detail:"¿Cuándo fue y funcionó?",
+  training_done:"¿Se ha realizado capacitación?", training_detail:"¿Cuándo y de qué tipo?", training_records:"¿Existe registro de asistencia?",
+  prior_incident:"¿Ha habido algún incidente?", prior_incident_detail:"Descríbalo brevemente (sin nombres de clientes)",
+  decision_maker:"¿Quién decide?", disposal_method:"¿Cómo se destruyen?", license_type:"Tipo de licencia", licensed_states:"Estados con licencia",
+  nmls_recorded:"¿El NMLS ID está registrado en los registros de la empresa?", remote_officers_any:"¿Alguien trabaja de forma remota?", remote_officers_detail:"¿Quién y cómo?",
+  eclosing_used:"¿Se usa?", eclosing_platform:"Plataforma", credit_pull_provider:"Proveedor de consultas de crédito", appraisal_platform:"Plataforma de avalúos o AMC",
+  title_provider:"Proveedor de títulos / cierre", doc_storage:"Servicio de almacenamiento de documentos", file_storage_detail:"¿Cómo se almacenan?", file_sharing_detail:"¿Cómo se comparten?",
+  last_exam_detail:"Fecha y resultado del último examen", exam_security_findings:"¿Hubo observaciones de seguridad?",
+  wire_instructions:"¿La empresa maneja instrucciones de transferencia?", wire_verification_detail:"¿Cómo se verifican los cambios?", downtime_fallback:"Su alternativa"
+};
+const SYSTEM_LABELS = {email:"Correo electrónico", los:"Sistema de originación de préstamos", portal:"Portal del prestatario", banking:"Banca",
+  cloud_storage:"Almacenamiento en la nube", remote_access:"Acceso remoto", password_manager:"Gestor de contraseñas"};
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function idFor(key){return "f-" + key.replace(/[^A-Za-z0-9]+/g, "__");}
+function labelFor(key){const tail = key.split(".").pop(); return FIELD_LABELS[tail] || tail.replace(/_/g," ").replace(/^\w/, c => c.toUpperCase());}
+function choiceLabel(code){return CHOICE_LABELS[code] || String(code).replace(/_/g," ").replace(/^\w/, c => c.toUpperCase());}
+function getNested(obj, path){let cur = obj; for(const p of path.split(".")){ if(cur == null) return undefined; cur = cur[p]; } return cur;}
+function setNested(obj, path, value){const parts = path.split("."); let cur = obj; for(let i=0;i<parts.length-1;i++){ if(typeof cur[parts[i]] !== "object" || cur[parts[i]] === null) cur[parts[i]] = {}; cur = cur[parts[i]]; } cur[parts[parts.length-1]] = value;}
+
+function controlHTML(q, sf){
+  const key = sf ? sf.key : q.key;
+  const type = sf ? sf.type : q.type;
+  const choices = (sf && sf.choices) || (q && q.choices);
+  const id = idFor(key);
+  if(type === "text" || type === "text_none" || type === undefined){
+    let h = '<input type="text" id="' + id + '" data-key="' + key + '">';
+    if(type === "text_none") h += '<p class="hint">Si esto no aplica a su empresa, escriba "Ninguno".</p>';
+    return h;
+  }
+  if(type === "number") return '<input type="number" min="0" id="' + id + '" data-key="' + key + '">';
+  if(type === "yes_no" || type === "yes_no_unknown"){
+    const opts = type === "yes_no" ? ["yes","no"] : ["yes","no","unknown"];
+    const lbl = {yes:"Sí", no:"No", unknown:"No lo sé"};
+    return '<div class="radios" data-key="' + key + '" data-radiogroup="1">' + opts.map(o =>
+      '<label><input type="radio" name="' + id + '" value="' + o + '"> ' + lbl[o] + '</label>').join("") + '</div>';
+  }
+  if(type === "choice"){
+    if(((sf && sf.display) || (q && q.display)) === "radios"){
+      return '<div class="radios" data-key="' + key + '" data-radiogroup="1">' + choices.map(c =>
+        '<label><input type="radio" name="' + id + '" value="' + c + '"> ' + esc(choiceLabel(c)) + '</label>').join("") + '</div>';
+    }
+    return '<select id="' + id + '" data-key="' + key + '"><option value="">— elija —</option>' +
+      choices.map(c => '<option value="' + c + '">' + esc(choiceLabel(c)) + '</option>').join("") + '</select>';
+  }
+  if(type === "multi_choice"){
+    const codes = Array.isArray(choices) ? choices : STATES;
+    const cls = Array.isArray(choices) ? "checks" : "checks states";
+    let mc = '<div class="' + cls + '" data-key="' + key + '" data-checkgroup="1">' + codes.map(c =>
+      '<label><input type="checkbox" value="' + c + '"> ' + esc(choiceLabel(c) === c ? c : choiceLabel(c)) + '</label>').join("") + '</div>';
+    const ot = sf ? sf.other_text : (q && q.other_text);
+    if(ot){
+      const okey = (sf && sf.other_text_key) || (q && q.other_text_key) || (key + "_detail");
+      mc += '<div data-otherwrap="' + key + '" style="display:none;margin-top:8px"><label class="field"><span>' + esc(labelFor(okey)) + '</span>' +
+        '<input type="text" data-otherkey="' + okey + '" placeholder="Descríbalo aquí — irá a su plan con sus propias palabras"></label></div>';
+    }
+    return mc;
+  }
+  if(type === "per_system_choice"){
+    const systems = sf.systems || [];
+    const opts = sf.choices || ["on","off","unknown"];
+    let h = '<table class="systems"><tr><th>Sistema</th>' + opts.map(o => "<th>" + choiceLabel(o) + "</th>").join("") + "</tr>";
+    for(const sys of systems){
+      h += "<tr><td>" + (SYSTEM_LABELS[sys] || sys) + '</td>' + opts.map(o =>
+        '<td><input type="radio" name="' + id + "-" + sys + '" value="' + o + '" data-system="' + sys + '"></td>').join("") + "</tr>";
+    }
+    return h + "</table>";
+  }
+  if(type === "list_text") return '<textarea id="' + id + '" data-key="' + key + '" placeholder="Uno por línea"></textarea>';
+  return '<input type="text" id="' + id + '" data-key="' + key + '">';
+}
+
+function listRowHTML(q, idx){
+  const fields = (q.subfields || []).map(sf =>
+    '<label class="field"><span>' + esc(labelFor(sf.key)) + (sf.required ? ' <span class="req">*</span>' : "") + '</span>' +
+    controlHTML(null, Object.assign({}, sf, {key: sf.key})) + '</label>').join("");
+  return '<div class="rowbox" data-row="' + idx + '"><div class="grid">' + fields + '</div>' +
+    '<button type="button" class="small" data-remove-row="1">Quitar esta fila</button></div>';
+}
+
+const HELP = {"2": "Esta es la direcci\u00f3n de su oficina principal. El lugar donde tiene su sede su empresa. Escriba solo la calle, la ciudad, el estado y el c\u00f3digo postal.", "3": "D\u00edganos d\u00f3nde se realiza el trabajo. \u00bfTrabaja en una oficina? \u00bfEn casa? \u00bfEn otro lugar? Marque cada lugar que sea cierto.", "4": "\u00bfCu\u00e1ntos a\u00f1os lleva trabajando como corredor hipotecario? Escriba solo el n\u00famero de a\u00f1os.", "5": "Cuente a todas las personas cuya informaci\u00f3n privada usted a\u00fan conserva. Eso significa los prestatarios de hoy Y los antiguos prestatarios cuyos expedientes a\u00fan guarda. Una cifra aproximada est\u00e1 bien. Ejemplo: unos 800.", "6": "Enumere los estados donde viven sus prestatarios. Solo los nombres de los estados. Ejemplo: Tennessee, Georgia, Florida.", "7": "Escriba el nombre y el puesto de cada persona que puede ver la informaci\u00f3n de los prestatarios. Propietarios, oficiales de pr\u00e9stamos, procesadores, ayudantes y contratistas tambi\u00e9n. Ejemplo: 'Mar\u00eda \u2014 procesadora'. No escriba n\u00fameros de Seguro Social.", "8": "El Qualified Individual es la persona responsable de la seguridad de la informaci\u00f3n de los clientes. Esta persona se asegura de que la informaci\u00f3n privada se mantenga a salvo. Sugerimos al propietario. Escriba su nombre y su cargo.", "9": "Si la persona principal responsable de la seguridad est\u00e1 enferma o ausente, \u00bfqui\u00e9n la sustituye? Escriba el nombre de esa persona. D\u00edganos tambi\u00e9n cu\u00e1ntos d\u00edas de ausencia es demasiado tiempo antes de que el suplente intervenga.", "10": "\u00bfAlguien que NO trabaja para usted tiene una llave o un c\u00f3digo de acceso? \u00bfComo un familiar, el arrendador o una persona de limpieza? D\u00edganos qui\u00e9n y por qu\u00e9.", "11": "Cuando un trabajador se va, \u00bfc\u00f3mo le cierra el acceso? \u00bfCambia las contrase\u00f1as y recupera las llaves el mismo d\u00eda? D\u00edganos qu\u00e9 hace y con qu\u00e9 rapidez.", "12": "Enumere cada computadora, port\u00e1til, tableta y tel\u00e9fono que se usa para trabajar. Para cada uno, diga qu\u00e9 es, qui\u00e9n lo usa y d\u00f3nde se guarda. Ejemplo: 'Port\u00e1til, Mar\u00eda, escritorio de la oficina'.", "13": "\u00bfUsted o su personal usan un tel\u00e9fono personal o una computadora de casa para trabajar? \u00bfComo revisar el correo del trabajo en su propio tel\u00e9fono? D\u00edganos s\u00ed o no, y cu\u00e1les.", "14": "El cifrado codifica la informaci\u00f3n de una computadora, para que los extra\u00f1os no puedan leerla si la computadora se pierde o es robada. Windows lo llama BitLocker. Apple lo llama FileVault. \u00bfEst\u00e1 activado en todas las computadoras y dispositivos que contienen informaci\u00f3n de clientes? Si no lo sabe, diga 'No lo s\u00e9' \u2014 no hay problema.", "15": "Un antivirus es un programa que impide que programas da\u00f1inos perjudiquen sus computadoras. D\u00edganos si cada dispositivo lo tiene, c\u00f3mo se llama y si se actualiza solo.", "16": "Cuando una computadora se actualiza sola, corrige los fallos de seguridad por s\u00ed misma. \u00bfEst\u00e1 activado eso? S\u00ed, no, o no lo s\u00e9.", "17": "Cuando desecha una computadora o un tel\u00e9fono viejo, \u00bfqu\u00e9 hace primero con \u00e9l? 'Borrado' significa que toda la informaci\u00f3n se elimina, para que nadie pueda recuperarla.", "18": "LOS significa Loan Origination System (sistema de originaci\u00f3n de pr\u00e9stamos). Es el programa principal que usa para hacer pr\u00e9stamos. Escriba su nombre. D\u00edganos si est\u00e1 en su computadora o en internet. En internet se llama 'la nube'.", "19": "Un portal es un sitio web seguro donde los prestatarios le env\u00edan documentos, y usted les env\u00eda documentos a ellos. Si usa uno, escriba su nombre. Si no, elija ninguno.", "20": "\u00bfQui\u00e9n administra su correo electr\u00f3nico del trabajo? Ejemplos: Google, Microsoft u otra empresa. Escriba el nombre.", "21": "El almacenamiento en la nube significa que los archivos se guardan en internet, no solo en su computadora. Ejemplos: Google Drive, Dropbox, OneDrive. Si usa uno, escriba su nombre.", "22": "Es un servicio que permite a los clientes firmar documentos en una computadora o un tel\u00e9fono. Ejemplos: DocuSign, Adobe Sign. Si usa uno, escriba su nombre.", "23": "Un gestor de contrase\u00f1as es una aplicaci\u00f3n segura que recuerda todas sus contrase\u00f1as por usted. Si usa uno, escriba su nombre. Si las personas comparten una contrase\u00f1a, d\u00edganos c\u00f3mo \u2014 como una nota compartida, o el mismo acceso para todos. Sea honesto. Solo necesitamos la verdad para redactar su plan.", "24": "Un CRM es un programa que guarda nombres, n\u00fameros de tel\u00e9fono y notas sobre prestatarios y clientes potenciales. Ejemplos: Salesforce, HubSpot. Si usa uno, escriba su nombre, o ninguno.", "25": "\u00bfUsted, o alguien a quien contrat\u00f3, cre\u00f3 un programa especial solo para su empresa que maneja informaci\u00f3n de prestatarios? La mayor\u00eda de las empresas dice que no.", "26": "Multifactor significa que necesita DOS cosas para iniciar sesi\u00f3n, no solo una contrase\u00f1a. Como una contrase\u00f1a M\u00c1S un c\u00f3digo enviado a su tel\u00e9fono. Para cada elemento de la lista \u2014 correo electr\u00f3nico, sistema de pr\u00e9stamos, portal, banca y el resto \u2014 d\u00edganos si ese segundo paso est\u00e1 activado, desactivado, o si no lo sabe.", "27": "\u00bfC\u00f3mo le entregan hoy los prestatarios sus documentos? \u00bfPor el portal, por correo electr\u00f3nico, entregan papel, lo traen en persona, o le env\u00edan fotos por mensaje de texto? Marque todo lo que sucede. Sea honesto.", "28": "\u00bfC\u00f3mo env\u00eda usted los documentos de pr\u00e9stamos y otros documentos privados a los prestatarios? Como las divulgaciones y los documentos de cierre. \u00bfPor el portal, por correo electr\u00f3nico, en papel, o de otra manera?", "29": "Su enrutador es el aparato que le da internet y Wi-Fi. D\u00edganos: \u00bfqui\u00e9n lo configur\u00f3? \u00bfCambi\u00f3 su contrase\u00f1a principal por otra distinta de la que tra\u00eda? \u00bfLa Wi-Fi est\u00e1 protegida con contrase\u00f1a (se llama WPA2 o WPA3)? \u00bfY hay una Wi-Fi de invitados separada para las visitas?", "30": "Remoto significa trabajar en las computadoras de la oficina desde otro lugar, como desde casa. \u00bfAlguien hace eso? \u00bfC\u00f3mo \u2014 una VPN, escritorio remoto, o solo programas en la nube?", "31": "Una VPN es un t\u00fanel privado que lo mantiene seguro en una Wi-Fi p\u00fablica, como la de una cafeter\u00eda. \u00bfUsa una all\u00ed? S\u00ed, no, o no lo s\u00e9.", "32": "\u00bfD\u00f3nde llegan los expedientes de clientes en papel, d\u00f3nde se trabaja con ellos y d\u00f3nde se guardan? \u00bfLos gabinetes o cuartos est\u00e1n bajo llave? D\u00edganoslo con palabras sencillas.", "33": "Cuando desecha papel con informaci\u00f3n privada, \u00bfc\u00f3mo lo destruye? \u00bfUna trituradora que lo corta, o una empresa que tritura por usted? D\u00edganos cu\u00e1l.", "34": "\u00bfLos expedientes en papel salen alguna vez de la oficina \u2014 por ejemplo, a casa con un trabajador? Si es as\u00ed, \u00bfcu\u00e1les son las reglas?", "35": "Una copia de seguridad es una segunda copia de sus archivos, por si la primera se pierde. \u00bfQu\u00e9 se respalda? \u00bfAd\u00f3nde va la copia? \u00bfCon qu\u00e9 frecuencia? \u00bfY esa copia est\u00e1 protegida con cifrado?", "36": "\u00bfHa intentado alguna vez recuperar archivos de su copia de seguridad, para ver si funciona? \u00bfCu\u00e1ndo fue, y funcion\u00f3?", "37": "Un proveedor es una empresa externa que usted usa. Enumere todas las que pueden ver o guardar informaci\u00f3n de prestatarios \u2014 como su programa de pr\u00e9stamos, el correo electr\u00f3nico y el almacenamiento en la nube. Para cada una, diga qu\u00e9 hace y qu\u00e9 informaci\u00f3n puede ver.", "38": "Esta se responde en la lista de arriba. Cada fila de proveedor pregunta si usted tiene un acuerdo escrito con ellos, y si dice que mantendr\u00e1n sus datos a salvo. No necesita escribir nada aqu\u00ed.", "39": "Un WISP es un plan de seguridad escrito \u2014 como el que estamos elaborando para usted. \u00bfYa tiene uno? Est\u00e1 bien decir que ninguno.", "40": "\u00bfSus trabajadores han recibido capacitaci\u00f3n sobre c\u00f3mo mantener a salvo la informaci\u00f3n de los clientes? \u00bfCu\u00e1ndo fue? \u00bfY tiene una lista de qui\u00e9nes asistieron?", "41": "\u00bfAlguna vez le ha sucedido algo malo a la informaci\u00f3n de un prestatario? Como una port\u00e1til perdida, un correo electr\u00f3nico hackeado, o documentos enviados a la persona equivocada. D\u00edganos solo los hechos. NO escriba ning\u00fan nombre de prestatario.", "42": "El seguro cibern\u00e9tico ayuda a pagar si hay un hackeo o un problema con los datos. El seguro E&O es un tipo parecido, para errores. \u00bfTiene alguno de los dos? Diga s\u00ed o no \u2014 si es s\u00ed, escriba el nombre de la compa\u00f1\u00eda.", "43": "Si hay un fraude o un problema de dinero, \u00bfa qui\u00e9n de su banco llamar\u00eda? Diga s\u00ed o no \u2014 si es s\u00ed, escriba el nombre del banco y el n\u00famero de tel\u00e9fono de la sucursal.", "44": "\u00bfTiene un abogado al que recurra su empresa? Diga s\u00ed o no \u2014 si es s\u00ed, escriba su nombre o el nombre de su despacho. Esto va en su tarjeta de contactos de emergencia.", "45": "\u00bfCu\u00e1nto tiempo conserva el expediente de un prestatario? Despu\u00e9s de que el pr\u00e9stamo se cierra, y despu\u00e9s de que a alguien se le deniega o se retira \u2014 \u00bfcu\u00e1nto tiempo?", "46": "\u00bfEsa regla de 'cu\u00e1nto tiempo conservamos los expedientes' est\u00e1 escrita en alguna parte? \u00bfO es solo lo que siempre han hecho, por costumbre?", "47": "\u00bfQui\u00e9n dice: 'Es hora de destruir estos expedientes viejos'? \u00bfY c\u00f3mo los destruye \u2014 trituraci\u00f3n, borrado, o un servicio?", "50": "Cada empresa es diferente. \u00bfHay algo especial en su forma de trabajar que un plan gen\u00e9rico, igual para todos, interpretar\u00eda mal? D\u00edganoslo aqu\u00ed.", "51": "D\u00edganos qu\u00e9 tipo de licencia hipotecaria tiene su empresa, y los estados en los que tiene licencia. D\u00edganos tambi\u00e9n s\u00ed o no: \u00bfel NMLS ID de su empresa est\u00e1 anotado en los registros de su propia oficina? NO nos env\u00ede el n\u00famero de NMLS en s\u00ed \u2014 nunca lo pedimos.", "52": "Cuente a cada persona que puede ver la informaci\u00f3n de los prestatarios \u2014 el propietario, los oficiales de pr\u00e9stamos, los procesadores, los ayudantes, todos. Este n\u00famero decide su precio: de 1 a 3 personas, de 4 a 10 personas, o m\u00e1s de 10.", "53": "\u00bfAlg\u00fan oficial de pr\u00e9stamos o ayudante trabaja desde casa, o desde otro lugar fuera de la oficina? D\u00edganos qui\u00e9n y c\u00f3mo trabaja.", "54": "El cierre electr\u00f3nico (e-closing) significa firmar los documentos del pr\u00e9stamo en una computadora. RON significa que un notario observa por video mientras usted firma. \u00bfUsa alguno de los dos? Si es as\u00ed, \u00bfqu\u00e9 programa?", "55": "Escriba solo los nombres: \u00bfa qui\u00e9n usa para consultar el cr\u00e9dito? \u00bfPara pedir aval\u00faos? \u00bfPara t\u00edtulos y cierre? \u00bfY para guardar documentos? Nunca nos env\u00ede el informe ni la informaci\u00f3n privada de ning\u00fan prestatario.", "56": "\u00bfD\u00f3nde est\u00e1n los expedientes de los prestatarios en el d\u00eda a d\u00eda \u2014 en papel, en una computadora, o en la nube? \u00bfY c\u00f3mo los comparte con prestamistas, compa\u00f1\u00edas de t\u00edtulos y otros?", "57": "Los examinadores estatales revisan a las empresas hipotecarias de vez en cuando. \u00bfCu\u00e1ndo fue su \u00faltima revisi\u00f3n? \u00bfDijeron que algo estaba mal en su forma de mantener la informaci\u00f3n a salvo? D\u00e9 solo las fechas y lo que sucedi\u00f3. NO nos env\u00ede sus documentos.", "58": "Una transferencia (wire) es dinero enviado desde un banco para un cierre. Si alguien cambia las instrucciones de la transferencia, \u00bfc\u00f3mo comprueba que es real antes de que el dinero se mueva? \u00bfComo llamar a un n\u00famero de tel\u00e9fono que ya conoce? D\u00edganos sus pasos.", "59": "Si su programa principal de pr\u00e9stamos dejara de funcionar en un d\u00eda de cierres ocupado, \u00bfqu\u00e9 har\u00eda? \u00bfC\u00f3mo mantendr\u00eda los cierres en marcha?"};
+
+function fbHTML(){
+  let dots = "";
+  for(let i = 1; i <= 10; i++){
+    dots += '<button type="button" class="fbDot" data-fbval="' + i + '" aria-label="Calificar con ' + i + ' de 10" aria-pressed="false"><span class="dot"></span></button>';
+  }
+  return '<div class="card" id="fbCard">' +
+    '<p class="fbTitle">¿Cómo fue su experiencia?</p>' +
+    '<p class="fbSub">Toque un punto: 1 es malo, 10 es excelente. Esto es opcional y nunca afecta su plan; solo nos dice cómo lo estamos haciendo.</p>' +
+    '<div class="fbDots" role="group" aria-label="Califique su experiencia, de 1 a 10"><span class="fbEnd">1</span>' + dots + '<span class="fbEnd">10</span></div>' +
+    '<label class="field"><span>¿Cómo podemos mejorar?</span>' +
+    '<textarea id="fbComment" rows="3" placeholder="Un comentario breve: cómo lo hicimos, o qué le gustaría que hiciéramos diferente"></textarea></label>' +
+    '<p class="fbGuard">Por favor, no ponga información de prestatarios en este recuadro: ningún nombre, número de Seguro Social ni dato de cuenta. Solo cómo lo hicimos, con sus propias palabras.</p>' +
+    '<input type="hidden" id="fbRating" value="">' +
+    '</div>';
+}
+function renderForm(){
+  const form = document.getElementById("intake");
+  const bySection = {};
+  for(const q of SCHEMA.questions){ (bySection[q.section] = bySection[q.section] || []).push(q); }
+  let h = "";
+  for(const section of SCHEMA.sections){
+    h += '<h2 class="section">' + esc(section) + "</h2>";
+    for(const q of bySection[section] || []){
+      h += '<div class="q" data-q="' + q.n + '"><p class="prompt"><span class="n">' + q.n + ".</span>" + esc(q.prompt) +
+           (q.required ? ' <span class="req">*</span>' : "") + "</p>";
+      if(HELP[q.n]){ h += '<div class="helpwrap"><button type="button" class="helpbtn" data-help="' + q.n + '" aria-expanded="false" aria-label="¿Qué significa esta pregunta?">i</button><span class="helplabel">¿Qué significa esto?</span><div class="helppanel" id="help-' + q.n + '" hidden>' + esc(HELP[q.n]) + '</div></div>'; }
+      if(q.type === "object" && q.subfields && q.subfields.length){
+        for(const sf of q.subfields || []){
+          if(sf.label_note) h += '<p class="hint">' + esc(sf.label_note) + "</p>";
+          h += '<label class="field"><span>' + esc(labelFor(sf.key)) + (sf.required ? ' <span class="req">*</span>' : "") + "</span></label>" + controlHTML(q, sf);
+        }
+      } else if(q.type === "list_object"){
+        h += '<div data-rows="' + q.n + '">' + listRowHTML(q, 0) + '</div>' +
+             '<button type="button" class="small" data-add-row="' + q.n + '">+ Agregar otro</button>';
+      } else if(q.type === "per_vendor"){
+        h += '<p class="hint">Esto se responde dentro de la lista de proveedores de arriba (pregunta 37): cada fila de proveedor pregunta sobre la cláusula del contrato de ese proveedor. No hay nada más que ingresar aquí.</p>';
+      } else {
+        h += controlHTML(q, null);
+      }
+      h += "</div>";
+    }
+  }
+  form.innerHTML = h + fbHTML();
+  form.addEventListener("click", function(e){
+    const hb = e.target.closest("[data-help]");
+    if(hb){ const panel = document.getElementById("help-" + hb.getAttribute("data-help")); if(panel){ const open = panel.hasAttribute("hidden"); if(open){ panel.removeAttribute("hidden"); hb.setAttribute("aria-expanded","true"); } else { panel.setAttribute("hidden",""); hb.setAttribute("aria-expanded","false"); } } return; }
+    const add = e.target.closest("[data-add-row]");
+    if(add){ const qn = +add.getAttribute("data-add-row"); const q = SCHEMA.questions.find(x => x.n === qn);
+      const box = form.querySelector('[data-rows="' + qn + '"]');
+      box.insertAdjacentHTML("beforeend", listRowHTML(q, box.children.length)); return; }
+    const rem = e.target.closest("[data-remove-row]");
+    if(rem){ const row = rem.closest(".rowbox"); const box = row.parentElement;
+      if(box.children.length > 1) row.remove(); else row.querySelectorAll("input,select,textarea").forEach(el => { el.value = ""; el.checked = false; });
+      autosave(); }
+  });
+}
+
+/* ---------- read a control ---------- */
+function readScalar(container, key, type){
+  const group = container.querySelector('[data-radiogroup][data-key="' + key + '"]');
+  if(group){ const c = group.querySelector("input:checked"); if(!c) return undefined;
+    if(type === "yes_no") return c.value === "yes";
+    if(type === "yes_no_unknown") return c.value === "unknown" ? "unknown" : (c.value === "yes"); return c.value; }
+  const checks = container.querySelector('[data-checkgroup][data-key="' + key + '"]');
+  if(checks){ const vals = Array.from(checks.querySelectorAll("input:checked")).map(i => i.value); return vals.length ? vals : undefined; }
+  const el = container.querySelector('[data-key="' + key + '"]');
+  if(!el) return undefined;
+  if(el.tagName === "TABLE" || el.querySelector && el.querySelector("table")) return undefined;
+  const v = el.value;
+  if(v === undefined || v === null || String(v).trim() === "") return undefined;
+  if(type === "number"){ const n = Number(v); return isNaN(n) ? undefined : n; }
+  return String(v).trim();
+}
+function readPerSystem(container, key){
+  const out = {};
+  container.querySelectorAll('input[type=radio][data-system]').forEach(r => { if(r.checked) out[r.getAttribute("data-system")] = r.value; });
+  return Object.keys(out).length ? out : undefined;
+}
+function readListText(container, key){
+  const el = container.querySelector('[data-key="' + key + '"]');
+  if(!el) return undefined;
+  const lines = el.value.split("\n").map(s => s.trim()).filter(Boolean);
+  return lines;
+}
+function readRows(q){
+  const box = document.querySelector('[data-rows="' + q.n + '"]');
+  if(!box) return undefined;
+  const rows = [];
+  box.querySelectorAll(".rowbox").forEach(rowEl => {
+    const row = {};
+    for(const sf of q.subfields || []){
+      const v = readScalar(rowEl, sf.key, sf.type);
+      if(v !== undefined) row[sf.key] = v;
+    }
+    if(Object.keys(row).length) rows.push(row);
+  });
+  return rows;
+}
+/* ---------- 'Other' write-in: reveal the describe-it box ---------- */
+function syncOtherWrap(key){
+  const wrap = document.querySelector('[data-otherwrap="' + key + '"]');
+  if(!wrap) return;
+  const checks = document.querySelector('[data-checkgroup][data-key="' + key + '"]');
+  const box = checks ? checks.querySelector('input[value="Other"]') : null;
+  wrap.style.display = (box && box.checked) ? "" : "none";
+}
+function syncAllOtherWraps(){
+  document.querySelectorAll("[data-otherwrap]").forEach(w => syncOtherWrap(w.getAttribute("data-otherwrap")));
+}
+function collectAnswers(){
+  const answers = {};
+  for(const q of SCHEMA.questions){
+    if(q.type === "per_vendor") continue;
+    if(q.type === "object" && q.subfields && q.subfields.length){
+      for(const sf of q.subfields || []){
+        const v = sf.type === "per_system_choice" ? readPerSystem(document, sf.key) : readScalar(document, sf.key, sf.type);
+        if(v !== undefined) setNested(answers, sf.key, v);
+      }
+    } else if(q.type === "list_object"){
+      const rows = readRows(q);
+      if(rows !== undefined) setNested(answers, q.key, rows);
+    } else if(q.type === "list_text"){
+      const lines = readListText(document, q.key);
+      if(lines !== undefined) setNested(answers, q.key, lines);
+    } else {
+      const v = readScalar(document, q.key, q.type);
+      if(v !== undefined) setNested(answers, q.key, v);
+      if(q.other_text){
+        const okey = q.other_text_key || (q.key + "_detail");
+        const oel = document.querySelector('[data-otherkey="' + okey + '"]');
+        const ov = oel ? oel.value.trim() : "";
+        if(ov) setNested(answers, okey, ov);
+      }
+    }
+  }
+  const fbRatingEl = document.getElementById("fbRating");
+  const fbRating = fbRatingEl ? parseInt(fbRatingEl.value, 10) : NaN;
+  const fbCommentEl = document.getElementById("fbComment");
+  const fbComment = fbCommentEl ? fbCommentEl.value.trim() : "";
+  const fb = {};
+  if(!isNaN(fbRating) && fbRating >= 1 && fbRating <= 10) fb.rating = fbRating;
+  if(fbComment) fb.comment = fbComment;
+  if(Object.keys(fb).length) answers._feedback = fb;
+  return answers;
+}
+
+/* ---------- write values back (autosave restore) ---------- */
+function writeScalar(key, type, value){
+  const checks = document.querySelector('[data-checkgroup][data-key="' + key + '"]');
+  if(checks && Array.isArray(value)){ checks.querySelectorAll("input").forEach(i => { i.checked = value.includes(i.value); }); return; }
+  const group = document.querySelector('[data-radiogroup][data-key="' + key + '"]');
+  if(group){ const want = value === true ? "yes" : value === false ? "no" : String(value);
+    group.querySelectorAll("input").forEach(i => { i.checked = i.value === want; }); return; }
+  const el = document.querySelector('[data-key="' + key + '"]');
+  if(el && value !== undefined && value !== null) el.value = value;
+}
+function restoreAnswers(answers){
+  for(const q of SCHEMA.questions){
+    if(q.type === "per_vendor") continue;
+    if(q.type === "object" && q.subfields && q.subfields.length){
+      for(const sf of q.subfields || []){
+        const v = getNested(answers, sf.key);
+        if(v === undefined) continue;
+        if(sf.type === "per_system_choice"){ for(const sys of Object.keys(v)){
+          document.querySelectorAll('input[type=radio][data-system="' + sys + '"]').forEach(r => { if(r.value === v[sys]) r.checked = true; }); } }
+        else writeScalar(sf.key, sf.type, v);
+      }
+    } else if(q.type === "list_object"){
+      const rows = getNested(answers, q.key) || [];
+      const box = document.querySelector('[data-rows="' + q.n + '"]');
+      while(box.children.length < Math.max(1, rows.length)) box.insertAdjacentHTML("beforeend", listRowHTML(q, box.children.length));
+      rows.forEach((row, i) => { const rowEl = box.children[i];
+        for(const sf of q.subfields || []){ if(row[sf.key] !== undefined){
+          const el = rowEl.querySelector('[data-key="' + sf.key + '"]'); if(el) el.value = row[sf.key]; } } });
+    } else if(q.type === "list_text"){
+      const v = getNested(answers, q.key); const el = document.querySelector('[data-key="' + q.key + '"]');
+      if(el && Array.isArray(v)) el.value = v.join("\n");
+    } else {
+      const v = getNested(answers, q.key);
+      if(v !== undefined) writeScalar(q.key, q.type, v);
+      if(q.other_text){
+        const okey = q.other_text_key || (q.key + "_detail");
+        const ov = getNested(answers, okey);
+        const oel = document.querySelector('[data-otherkey="' + okey + '"]');
+        if(oel && ov !== undefined && ov !== null) oel.value = ov;
+        syncOtherWrap(q.key);
+      }
+    }
+  }
+}
+
+/* ---------- validation + counting (mirror generate.py) ---------- */
+function present(v){ return v !== undefined && v !== null && !(typeof v === "string" && v.trim() === "") && !(Array.isArray(v) && v.length === 0) && !(typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0); }
+function validate(answers){
+  const errors = [];
+  for(const q of SCHEMA.questions){
+    if(q.type === "object" && q.subfields && q.subfields.length){
+      for(const sf of q.subfields){ if(sf.required && !present(getNested(answers, sf.key))) errors.push("Pregunta " + q.n + ": falta una respuesta obligatoria (" + labelFor(sf.key) + ")."); }
+    } else if(q.type === "list_object" || q.type === "list_text"){
+      const v = getNested(answers, q.key); const min = ["people.staff","devices.inventory","vendors.list"].includes(q.key) ? 1 : 0;
+      if(q.required && (!Array.isArray(v) || v.length < min)) errors.push("Pregunta " + q.n + ": se necesita al menos " + (min || 1) + " entrada" + (min === 1 ? "" : "s") + ".");
+    } else if(q.type === "per_vendor"){ continue; }
+    else if(q.required && !present(getNested(answers, q.key))) errors.push("Pregunta " + q.n + ": falta una respuesta obligatoria.");
+    if(q.other_text){
+      const okey = q.other_text_key || (q.key + "_detail");
+      const vals = getNested(answers, q.key);
+      if(Array.isArray(vals) && vals.includes("Other") && !present(getNested(answers, okey)))
+        errors.push("Pregunta " + q.n + ": marcó 'Otro' — díganos qué es lo otro, en el recuadro debajo de las casillas, para que pueda escribirse en su plan con sus propias palabras.");
+    }
+  }
+  return errors;
+}
+function countAnswered(answers){
+  let n = 0; const missing = [];
+  for(const q of SCHEMA.questions){
+    let ok;
+    if(q.type === "per_vendor"){ const rows = getNested(answers, "vendors.list") || []; ok = rows.some(r => r && r.clause_status !== undefined); }
+    else if(q.type === "object" && q.subfields && q.subfields.length){ ok = q.subfields.filter(sf => sf.required).every(sf => present(getNested(answers, sf.key))); }
+    else if(q.type === "list_object" || q.type === "list_text"){ const v = getNested(answers, q.key); const min = ["people.staff","devices.inventory","vendors.list"].includes(q.key) ? 1 : 0; ok = Array.isArray(v) && v.length >= min; }
+    else ok = present(getNested(answers, q.key));
+    if(ok) n++; else missing.push(q.n);
+  }
+  return {answered: n, missing: missing};
+}
+
+/* ---------- autosave ---------- */
+let saveTimer = null;
+function autosave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try{
+      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({saved_at: new Date().toISOString(), answers: collectAnswers()}));
+      document.getElementById("saveState").textContent = "Guardado automáticamente en este dispositivo · " + new Date().toLocaleTimeString();
+    }catch(e){ /* storage unavailable — the form still works */ }
+  }, 250);
+}
+function loadAutosave(){
+  try{
+    const raw = localStorage.getItem(AUTOSAVE_KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    if(data && data.answers && Object.keys(data.answers).length){
+      restoreAnswers(data.answers);
+      restoreFeedback(data.answers);
+      document.getElementById("restored").style.display = "block";
+    }
+  }catch(e){ /* ignore a corrupted save */ }
+}
+function resetFormFields(){
+  const form = document.getElementById("intake");
+  if(!form) return;
+  form.querySelectorAll("[data-rows]").forEach(function(box){
+    while(box.children.length > 1) box.removeChild(box.lastElementChild);
+  });
+  form.querySelectorAll("input, select, textarea").forEach(function(el){
+    if(el.type === "checkbox" || el.type === "radio") el.checked = false; else el.value = "";
+  });
+  form.querySelectorAll("[data-otherwrap]").forEach(function(w){ w.style.display = "none"; });
+  paintFbDots();
+  const errBox = document.getElementById("errors"); if(errBox){ errBox.style.display = "none"; errBox.innerHTML = ""; }
+  const conf = document.getElementById("confirmation"); if(conf){ conf.style.display = "none"; conf.innerHTML = ""; }
+  if(window.__sfShow) window.__sfShow(0);
+}
+function clearSaved(){
+  try{ localStorage.removeItem(AUTOSAVE_KEY); }catch(e){}
+  resetFormFields();
+  document.getElementById("restored").style.display = "none";
+  document.getElementById("saveState").textContent = "Respuestas guardadas borradas y el formulario volvió a la primera pregunta.";
+}
+
+/* ---------- submission contact (email + phone), kept with the autosave ---------- */
+const CONTACT_KEY = "wisp-intake-mortgage-contact-v1";
+function saveContact(){
+  try{ localStorage.setItem(CONTACT_KEY, JSON.stringify({
+    phone: document.getElementById("bkPhone").value, email: document.getElementById("bkEmail").value})); }catch(e){}
+}
+function loadContact(){
+  try{
+    const data = JSON.parse(localStorage.getItem(CONTACT_KEY) || "null");
+    if(data){
+      if(data.phone) document.getElementById("bkPhone").value = data.phone;
+      if(data.email) document.getElementById("bkEmail").value = data.email;
+    }
+  }catch(e){}
+}
+document.getElementById("bkPhone").addEventListener("input", saveContact);
+document.getElementById("bkEmail").addEventListener("input", saveContact);
+
+/* ---------- submit: dual output ---------- */
+function slugify(s){ return String(s || "firm").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "firm"; }
+document.getElementById("submitBtn").addEventListener("click", function(){
+  const answers = collectAnswers();
+  answers.meta = {vertical: "mortgage"};
+  const errors = validate(answers);
+  const bkPhone = document.getElementById("bkPhone").value.trim();
+  const bkEmail = document.getElementById("bkEmail").value.trim();
+  if(!bkEmail) errors.push("Paso 2: indique un correo electrónico para la confirmación de su envío y cualquier pregunta de seguimiento.");
+  if(!bkPhone) errors.push("Paso 2: indique el mejor número de contacto.");
+  const errBox = document.getElementById("errors");
+  if(errors.length){
+    errBox.innerHTML = "<strong>Ya casi — aún faltan algunas cosas:</strong><ul>" +
+      errors.map(e => "<li>" + esc(e) + "</li>").join("") + "</ul><p>No se descargó nada. Sus respuestas siguen guardadas automáticamente en este dispositivo.</p>";
+    errBox.style.display = "block"; errBox.scrollIntoView({behavior:"smooth"}); return;
+  }
+  errBox.style.display = "none";
+  const firm = getNested(answers, "firm.legal_name") || "firm";
+  const slug = slugify(firm);
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const ref = "WISP-" + now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes()) + "-" + slug;
+  const blob = new Blob([JSON.stringify(answers, null, 2)], {type: "application/json"});
+  const fileName = slug + "-wisp-mortgage-intake.json";
+  function downloadCopy(){
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  const counts = countAnswered(answers);
+  const pvNs = SCHEMA.questions.filter(q => q.type === "per_vendor").map(q => q.n);
+  const totalQ = SCHEMA.questions.length - pvNs.length;
+  const missShown = counts.missing.filter(n => !pvNs.includes(n));
+  const ansShown = counts.answered - pvNs.filter(n => !counts.missing.includes(n)).length;
+  const conf = document.getElementById("confirmation");
+  function renderConf(sent){
+    conf.innerHTML = (sent
+      ? "<h2>\u2713 Su documento se envió correctamente</h2>"
+      : "<h2>\u2713 Sus respuestas están listas \u2014 falta un paso</h2>") +
+    '<p>Referencia del envío: <span class="ref">' + esc(ref) + "</span></p>" +
+    '<div class="reviewer"><p><strong>Su envío se verifica automáticamente en el momento en que llega.</strong> Confirmamos la recepción por correo electrónico a la dirección que usted indicó. Todo lo que las verificaciones marquen quedará en espera de una decisión personal de un Especialista en Verificación de Clientes antes de que se elabore nada a partir de ello; si algo necesita aclaración, nos comunicaremos por correo electrónico — nunca se adivina nada. Su plan terminado se revisa personalmente antes de enviarse y se entrega dentro de las 24 a 48 horas posteriores a su envío.</p></div>' +
+    "<p>Respondió <strong>" + ansShown + " de " + totalQ + " preguntas</strong>." +
+    (missShown.length ? " Preguntas sin responder (opcionales): " + missShown.join(", ") + " — esas quedan como puntos abiertos en su lista de brechas, a menos que las confirmemos con usted por correo electrónico; nunca suponemos una respuesta." : " Se respondieron todas las preguntas.") + "</p>" +
+      (sent
+        ? "<p><strong>Sus respuestas se nos enviaron directamente</strong> \u2014 y una copia del archivo se acaba de descargar para sus propios registros. Es exactamente lo que usted envió, palabra por palabra: el mismo archivo a partir del cual elaboramos su plan. Confirmamos la recepción por correo electrónico a la dirección que usted indicó.</p>"
+        : "<p><strong>Guarde este archivo: es su copia de exactamente lo que respondió.</strong> Este formulario no se envía solo, así que envíelo por correo a <strong>veriwisp@gmail.com</strong> para completar su envío. Es el mismo archivo a partir del cual elaboramos su plan, palabra por palabra.</p>") +
+    "<p>Nota: este formulario no lleva firma — contiene solo sus respuestas. La firma va en su plan, donde usted lo adopta como el Qualified Individual de su empresa.</p>" +
+    '<p>Sus respuestas también permanecen guardadas automáticamente en este navegador hasta que usted las borre: <button type="button" class="small" id="clearAfter">Borrar las respuestas guardadas de este navegador</button></p>';
+  conf.style.display = "block";
+  document.getElementById("clearAfter").addEventListener("click", clearSaved);
+  conf.scrollIntoView({behavior:"smooth"});
+  }
+  const RELAY_URL = "https://script.google.com/macros/s/AKfycbyzbwF0dbYMtlN5w-GO2wkoCClUVONEvjNQLFINzyrvgbFAJ9YSKrUlML1Ki_p7kHADng/exec";
+  const btn = document.getElementById("submitBtn");
+  const btnText = btn.textContent;
+  btn.disabled = true; btn.textContent = "Enviando sus respuestas\u2026";
+  function sendFailed(){ downloadCopy(); btn.disabled = false; btn.textContent = btnText; renderConf(false); }
+  const reader = new FileReader();
+  reader.onload = function(){
+    const b64 = String(reader.result).split(",")[1] || "";
+    const body = new URLSearchParams({ filename: fileName, firm: firm, ref: ref, name: (answers.firm && answers.firm.contact_name) || "", email: bkEmail, phone: bkPhone, data: b64 });
+    const ctrl = new AbortController();
+    const timer = setTimeout(function(){ ctrl.abort(); }, 45000);
+    fetch(RELAY_URL, { method: "POST", body: body, signal: ctrl.signal })
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(j){ clearTimeout(timer); if (j && j.ok === true) { downloadCopy(); btn.disabled = false; btn.textContent = btnText; renderConf(true); } else { sendFailed(); } })
+      .catch(function(){ clearTimeout(timer); sendFailed(); });
+  };
+  reader.onerror = sendFailed;
+  reader.readAsDataURL(blob);
+});
+document.getElementById("clearTop").addEventListener("click", function(){ if(confirm("¿Empezar de nuevo? Esto borra las respuestas guardadas en este navegador y vuelve el formulario a la primera pregunta.")) clearSaved(); });
+
+
+/* ---------- client feedback: dots + comment (final screen, optional) ---------- */
+function paintFbDots(){
+  const cur = document.getElementById("fbRating");
+  const v = cur ? parseInt(cur.value, 10) : NaN;
+  document.querySelectorAll(".fbDot").forEach(function(b){
+    const on = +b.getAttribute("data-fbval") === v;
+    b.classList.toggle("sel", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function restoreFeedback(answers){
+  const fb = (answers && answers._feedback) || {};
+  const r = document.getElementById("fbRating"); if(r) r.value = fb.rating ? String(fb.rating) : "";
+  const c = document.getElementById("fbComment"); if(c) c.value = fb.comment || "";
+  paintFbDots();
+}
+document.getElementById("intake").addEventListener("click", function(e){
+  const b = e.target.closest(".fbDot");
+  if(!b) return;
+  const cur = document.getElementById("fbRating");
+  if(!cur) return;
+  const v = b.getAttribute("data-fbval");
+  cur.value = (cur.value === v) ? "" : v;
+  paintFbDots();
+  autosave();
+});
+
+renderForm();
+loadContact();
+loadAutosave();
+document.getElementById("intake").addEventListener("input", autosave);
+document.getElementById("intake").addEventListener("change", autosave);
+document.getElementById("intake").addEventListener("change", syncAllOtherWraps);
+</script>
+<script>
+/* Step flow controller: one question per screen; Finish appears only after Q50 review. */
+(function(){
+  var form = document.getElementById('intake');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.q')).filter(function(el){ return !!el.querySelector('input,select,textarea'); });
+  var heads = Array.prototype.slice.call(form.querySelectorAll('h2'));
+  form.querySelectorAll('.q').forEach(function(el){ if(steps.indexOf(el) === -1) el.style.display = 'none'; });
+  var sec = '';
+  Array.prototype.forEach.call(form.children, function(el){
+    if(el.tagName === 'H2'){ sec = el.textContent; }
+    else if(el.classList && el.classList.contains('q')){ el.setAttribute('data-section', sec); }
+  });
+  var submitCard = document.getElementById('submitCard');
+  var submitBar = document.querySelector('.submitbar');
+  var faqSec = document.querySelector('section.faq');
+  var fbCard = document.getElementById('fbCard');
+  function hideFinal(){ submitCard.style.display = 'none'; if(submitBar) submitBar.style.display = 'none'; if(faqSec) faqSec.style.display = 'none'; if(fbCard) fbCard.style.display = 'none'; }
+  function showFinal(){ submitCard.style.display = ''; if(submitBar) submitBar.style.display = ''; if(faqSec) faqSec.style.display = ''; if(fbCard) fbCard.style.display = ''; }
+  var head = document.createElement('div'); head.id = 'sfHead';
+  head.innerHTML = '<div id="sfLabel"></div><div id="sfSection"></div><div id="sfBarWrap"><div id="sfBar"></div></div>';
+  form.parentNode.insertBefore(head, form);
+  var nav = document.createElement('div'); nav.id = 'sfNav';
+  nav.innerHTML = '<button type="button" id="sfBack">&larr; Atrás</button><button type="button" id="sfNext">Siguiente &rarr;</button>';
+  form.parentNode.insertBefore(nav, submitCard);
+  var review = document.createElement('div'); review.id = 'sfReview';
+  form.parentNode.insertBefore(review, submitCard);
+  var cur = 0, total = steps.length;
+  var label = document.getElementById('sfLabel'), sect = document.getElementById('sfSection'), bar = document.getElementById('sfBar');
+  hideFinal();
+  function answered(q){
+    var ok = false;
+    q.querySelectorAll('input,select,textarea').forEach(function(el){
+      if(el.type === 'checkbox' || el.type === 'radio'){ if(el.checked) ok = true; }
+      else if(el.value && el.value.trim()){ ok = true; }
+    });
+    return ok;
+  }
+  function show(i){
+    cur = Math.max(0, Math.min(i, total - 1));
+    steps.forEach(function(q, j){ q.style.display = (j === cur) ? '' : 'none'; });
+    var cs = steps[cur].getAttribute('data-section') || '';
+    heads.forEach(function(hd){ hd.style.display = (hd.textContent === cs) ? '' : 'none'; });
+    review.style.display = 'none'; hideFinal(); nav.style.display = 'flex'; head.style.display = '';
+    label.textContent = 'Pregunta ' + (cur + 1) + ' de ' + total;
+    sect.textContent = steps[cur].getAttribute('data-section') || '';
+    bar.style.width = ((cur + 1) / total * 100) + '%';
+    document.getElementById('sfBack').disabled = (cur === 0);
+    document.getElementById('sfNext').innerHTML = (cur === total - 1) ? 'Revisar y finalizar &rarr;' : 'Siguiente &rarr;';
+  }
+  function anchorTo(el){
+    var y = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, y - 8));
+  }
+  function finish(){
+    steps.forEach(function(q){ q.style.display = 'none'; });
+    heads.forEach(function(hd){ hd.style.display = 'none'; });
+    nav.style.display = 'none'; head.style.display = 'none';
+    var items = steps.map(function(q, j){
+      var p = q.querySelector('.prompt'); var t = p ? p.textContent.replace(/\s+/g, ' ').trim() : ('Pregunta ' + (j + 1));
+      var a = answered(q);
+      return '<li>' + (a ? '<span class="sfDone">Respondida</span>' : '<span class="sfOpen">Sin responder</span>') + ' \u2014 ' + t + ' <a href="#" data-goto="' + j + '">(volver)</a></li>';
+    }).join('');
+    var errs = [];
+    try{ errs = validate(collectAnswers()); }catch(e){ errs = []; }
+    var byQ = {};
+    errs.forEach(function(e){ var m = /Pregunta (\d+)/.exec(e); if(m){ (byQ[m[1]] = byQ[m[1]] || []).push(e); } });
+    var missing = [];
+    steps.forEach(function(q, j){ var n = q.getAttribute('data-q'); if(!answered(q) || (n && byQ[n])) missing.push(j); });
+    var gate = '';
+    if(missing.length){
+      gate = '<div class="sfGate"><strong>Estas preguntas aún necesitan respuestas antes de que pueda enviar:</strong><ul>' + missing.map(function(j){
+        var p = steps[j].querySelector('.prompt'); var t = p ? p.textContent.replace(/\s+/g, ' ').trim().replace(/\s*\*+$/, '') : ('Pregunta ' + (j + 1));
+        var n2 = steps[j].getAttribute('data-q');
+        var det = (n2 && byQ[n2]) ? byQ[n2].map(function(e){ return '<div class="sfGateDet">' + e.replace(/</g, '&lt;') + '</div>'; }).join('') : '<div class="sfGateDet">Aún sin respuesta: si esto no aplica a su empresa, escriba Ninguno o N/A para que sepamos que está resuelto.</div>';
+        return '<li>' + t + ' <a href="#" data-goto="' + j + '">(volver)</a>' + det + '</li>';
+      }).join('') + '</ul><p style="margin-bottom:0">Toque «volver» junto a cualquier pregunta para responderla, y luego avance paso a paso hasta llegar de nuevo a esta revisión. El botón Finalizar aparece una vez que todas las preguntas estén respondidas.</p></div>';
+    } else if(errs.length){
+      gate = '<div class="sfGate"><strong>Aún hay algunas cosas que corregir antes de que pueda enviar:</strong><ul>' + errs.map(function(e){ return '<li>' + e.replace(/</g, '&lt;') + '</li>'; }).join('') + '</ul></div>';
+    }
+    review.innerHTML = gate + '<h3 style="margin-top:0">Revise sus respuestas</h3><p>Revise lo que quiera cambiar' + ((errs.length || missing.length) ? '.' : ', y luego finalice a continuación.') + '</p><ul>' + items + '</ul>';
+    review.style.display = 'block';
+    if(errs.length || missing.length){ hideFinal(); } else { showFinal(); }
+    review.querySelectorAll('[data-goto]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); show(+a.getAttribute('data-goto')); anchorTo(head); });
+    });
+    anchorTo(review);
+  }
+  document.getElementById('sfBack').addEventListener('click', function(){ show(cur - 1); anchorTo(head); });
+  document.getElementById('sfNext').addEventListener('click', function(){ if(cur === total - 1){ finish(); } else { show(cur + 1); anchorTo(head); } });
+  window.__sfShow = show;
+  show(0);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "688fc9006e1b46aa827c74dbcf171f05"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
